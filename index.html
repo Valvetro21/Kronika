@@ -1,579 +1,128 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="cs">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kronika – Kniha vzkazů</title>
-<meta name="description" content="Nahlášení chyby, nápad nebo vzkaz autorovi addonu Kronika pro WoW Forever. Bug reports, ideas and messages for the author of the Kronika addon.">
-<meta name="theme-color" content="#2a1a10">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='6' y='6' width='20' height='20' rx='2' transform='rotate(45 16 16)' fill='%238e2a1e' stroke='%23c9a24a' stroke-width='2'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --ink:#3a2615;
-    --ink-soft:#6b4a2e;
-    --ink-faint:rgba(58,38,21,.28);
-    --paper:#f2e6c9;
-    --paper-deep:#e3cd9c;
-    --leather:#3b2517;
-    --leather-dark:#24160d;
-    --red:#8a2a1d;
-    --red-dark:#5e1a11;
-    --gold:#caa24c;
-    --gold-light:#e8cf8a;
-    --ok:#3f5a26;
-    --err:#8a2a1d;
-  }
-  *{box-sizing:border-box}
-  [hidden]{display:none!important}
-  html{-webkit-text-size-adjust:100%}
-  body{
-    margin:0;
-    min-height:100vh;
-    font-family:"EB Garamond",Georgia,"Times New Roman",serif;
-    font-size:19px;
-    line-height:1.5;
-    color:var(--ink);
-    background:
-      radial-gradient(ellipse at 50% 30%,rgba(120,72,38,.35),transparent 65%),
-      radial-gradient(ellipse at 50% 120%,rgba(0,0,0,.55),transparent 60%),
-      var(--leather);
-    background-attachment:fixed;
-    padding:56px 16px 40px;
-  }
-  /* jemná zrnitost kůže */
-  body::before{
-    content:"";position:fixed;inset:0;pointer-events:none;opacity:.10;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
-
-  .kniha{
-    position:relative;
-    max-width:660px;
-    margin:0 auto;
-    padding:64px 52px 34px;
-    background:
-      radial-gradient(ellipse at 50% 45%,rgba(255,250,235,.55),transparent 70%),
-      radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(150,105,45,.28) 100%),
-      var(--paper);
-    border-radius:3px;
-    box-shadow:
-      0 0 0 1px rgba(0,0,0,.35),
-      0 0 0 7px var(--leather-dark),
-      0 0 0 8px rgba(202,162,76,.35),
-      0 22px 50px rgba(0,0,0,.55);
-  }
-  .kniha::before{ /* tenký dvojitý inkoustový rámeček */
-    content:"";position:absolute;inset:14px;pointer-events:none;
-    border:1px solid var(--ink-faint);
-    box-shadow:inset 0 0 0 3px var(--paper),inset 0 0 0 4px rgba(58,38,21,.16);
-  }
-  .kniha::after{ /* zrnitost papíru */
-    content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;mix-blend-mode:multiply;border-radius:3px;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .42 0 0 0 0 .25 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
-  }
-  .kniha > *{position:relative;z-index:1}
-
-  /* štítek s nápisem */
-  .stitek{
-    position:absolute;z-index:2;
-    top:-26px;left:50%;transform:translateX(-50%);
-    padding:9px 46px 7px;
-    font-family:"Cormorant Garamond",Georgia,serif;
-    font-weight:700;font-size:30px;letter-spacing:.32em;text-indent:.32em;
-    color:var(--gold-light);
-    text-shadow:0 1px 0 rgba(0,0,0,.6);
-    background:
-      linear-gradient(180deg,rgba(255,255,255,.10),transparent 45%,rgba(0,0,0,.25)),
-      var(--red);
-    border:2px solid var(--gold);
-    border-radius:3px;
-    box-shadow:
-      inset 0 0 0 3px var(--red-dark),
-      inset 0 0 0 4px rgba(232,207,138,.45),
-      0 6px 14px rgba(0,0,0,.45);
-    white-space:nowrap;
-  }
-  .stitek::before,.stitek::after{
-    content:"";position:absolute;top:50%;width:9px;height:9px;margin-top:-5px;
-    background:var(--gold);transform:rotate(45deg);
-    box-shadow:0 0 0 1px var(--red-dark);
-  }
-  .stitek::before{left:16px}
-  .stitek::after{right:16px}
-
-  /* přepínač jazyka */
-  .jazyk{
-    position:absolute;z-index:3;top:26px;right:30px;
-    display:flex;align-items:center;gap:2px;
-    font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;font-size:15px;letter-spacing:.12em;
-    color:var(--ink-soft);
-  }
-  .jazyk button{
-    font:inherit;letter-spacing:inherit;color:inherit;cursor:pointer;
-    background:none;border:0;border-bottom:1px solid transparent;
-    padding:3px 5px 1px;opacity:.55;transition:opacity .15s,color .15s;
-  }
-  .jazyk button:hover{opacity:.9}
-  .jazyk button[aria-pressed="true"]{opacity:1;color:var(--red);border-bottom-color:var(--red)}
-  .jazyk button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
-  .jazyk .tecka{opacity:.45}
-
-  header{text-align:center;margin-bottom:6px}
-  .podtitul{
-    margin:0;
-    font-family:"Cormorant Garamond",Georgia,serif;
-    font-weight:600;font-size:15px;letter-spacing:.28em;text-transform:uppercase;
-    color:var(--ink-soft);
-  }
-  .uvod{margin:14px auto 0;max-width:30em;text-align:center;font-style:italic;color:var(--ink-soft)}
-
-  .predel{
-    display:flex;align-items:center;gap:12px;margin:22px 0 20px;color:var(--ink-soft);
-  }
-  .predel::before,.predel::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--ink-faint) 25%,var(--ink-faint) 75%,transparent)}
-  .predel span{width:7px;height:7px;background:var(--red);transform:rotate(45deg);box-shadow:0 0 0 2px var(--paper),0 0 0 3px var(--ink-faint)}
-
-  /* výběr druhu – kožené záložky */
-  fieldset{border:0;margin:0;padding:0;min-width:0}
-  legend,.popisek{
-    display:block;padding:0;margin:0 0 8px;
-    font-family:"Cormorant Garamond",Georgia,serif;
-    font-weight:700;font-size:15px;letter-spacing:.18em;text-transform:uppercase;
-    color:var(--ink-soft);
-  }
-  .druhy{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-  .druh{position:relative;cursor:pointer;display:block}
-  .druh input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
-  .druh .zalozka{
-    display:block;height:100%;
-    padding:10px 8px 9px;text-align:center;
-    border:1px solid rgba(58,38,21,.35);
-    border-radius:3px 3px 6px 6px;
-    background:linear-gradient(180deg,rgba(255,255,255,.25),rgba(0,0,0,.04)),var(--paper-deep);
-    box-shadow:0 2px 0 rgba(58,38,21,.18);
-    transition:background .15s,color .15s,transform .15s,box-shadow .15s;
-  }
-  .druh .nazev{
-    display:block;
-    font-family:"Cormorant Garamond",Georgia,serif;
-    font-weight:700;font-size:21px;letter-spacing:.06em;line-height:1.15;
-  }
-  .druh .co{display:block;font-size:14.5px;line-height:1.25;color:var(--ink-soft);margin-top:2px}
-  .druh:hover .zalozka{transform:translateY(-1px)}
-  .druh input:checked + .zalozka{
-    color:var(--gold-light);
-    background:linear-gradient(180deg,rgba(255,255,255,.12),transparent 50%,rgba(0,0,0,.22)),var(--leather);
-    border-color:var(--leather-dark);
-    box-shadow:inset 0 0 0 1px rgba(202,162,76,.45),0 3px 8px rgba(0,0,0,.3);
-  }
-  .druh input:checked + .zalozka .co{color:rgba(232,207,138,.75)}
-  .druh input:focus-visible + .zalozka{outline:2px solid var(--red);outline-offset:3px}
-
-  .pole{margin-top:20px}
-  .dvojice{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-  .dvojice .pole{min-width:0}
-  label.popisek{cursor:pointer}
-  .nepovinne{font-weight:500;letter-spacing:.04em;text-transform:none;font-style:italic;font-family:"EB Garamond",Georgia,serif;font-size:15px}
-
-  input[type=text],input[type=email],textarea{
-    width:100%;
-    font:inherit;color:var(--ink);
-    background:rgba(255,252,240,.45);
-    border:1px solid rgba(58,38,21,.30);
-    border-radius:3px;
-    padding:9px 12px;
-    box-shadow:inset 0 1px 3px rgba(58,38,21,.12);
-    transition:border-color .15s,background .15s,box-shadow .15s;
-  }
-  textarea{min-height:170px;resize:vertical;line-height:1.45}
-  ::placeholder{color:rgba(107,74,46,.62);font-style:italic}
-  input:focus,textarea:focus{
-    outline:none;background:rgba(255,252,240,.75);border-color:var(--ink-soft);
-    box-shadow:inset 0 1px 3px rgba(58,38,21,.12),0 0 0 3px rgba(138,42,29,.15);
-  }
-  .rada{margin:6px 2px 0;font-size:15.5px;line-height:1.35;color:var(--ink-soft);font-style:italic}
-
-  .odeslat-radek{margin-top:26px;text-align:center}
-  .tlacitko{
-    display:inline-block;cursor:pointer;
-    font-family:"Cormorant Garamond",Georgia,serif;
-    font-weight:700;font-size:19px;letter-spacing:.2em;text-indent:.2em;text-transform:uppercase;
-    color:var(--gold-light);text-decoration:none;
-    padding:11px 34px 10px;
-    background:linear-gradient(180deg,rgba(255,255,255,.12),transparent 50%,rgba(0,0,0,.25)),var(--red);
-    border:2px solid var(--gold);
-    border-radius:3px;
-    box-shadow:inset 0 0 0 2px var(--red-dark),0 4px 10px rgba(0,0,0,.3);
-    text-shadow:0 1px 0 rgba(0,0,0,.55);
-    transition:transform .12s,filter .12s;
-  }
-  .tlacitko:hover{filter:brightness(1.08);transform:translateY(-1px)}
-  .tlacitko:active{transform:translateY(1px)}
-  .tlacitko:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-  .tlacitko[disabled]{cursor:wait;filter:saturate(.6) brightness(.9);transform:none}
-
-  .stav{min-height:1.5em;margin:14px 0 0;text-align:center;font-style:italic}
-  .stav.chyba{color:var(--err)}
-
-  .dekujeme{text-align:center;padding:10px 0 6px}
-  .dekujeme h2{
-    margin:0 0 6px;
-    font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;font-size:30px;letter-spacing:.04em;color:var(--ok);
-  }
-  .dekujeme p{margin:0 auto 20px;max-width:26em;color:var(--ink-soft)}
-
-  /* PODPORA (QR kód) – připraveno na později */
-  .podpora{margin-top:30px;text-align:center}
-  .podpora h2{margin:0 0 4px;font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;font-size:24px;letter-spacing:.06em}
-  .podpora p{margin:0 auto 14px;max-width:28em;color:var(--ink-soft);font-style:italic}
-  .podpora img{display:block;width:150px;height:150px;margin:16px auto 0;padding:8px;background:#fff;border:1px solid var(--ink-faint);border-radius:3px}
-
-  footer{
-    margin-top:30px;text-align:center;
-    font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;
-    font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:rgba(107,74,46,.8);
-  }
-
-  .skryte{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
-
-  @media (max-width:560px){
-    body{font-size:18px;padding:46px 8px 24px}
-    .kniha{padding:60px 22px 26px}
-    .kniha::before{inset:9px}
-    .stitek{font-size:24px;padding:8px 34px 6px;top:-22px}
-    .stitek::before{left:12px}.stitek::after{right:12px}
-    .jazyk{top:28px;right:16px;font-size:14px}
-    .druhy{gap:7px}
-    .druh .zalozka{padding:9px 4px 8px}
-    .druh .nazev{font-size:19px}
-    .druh .co{font-size:13px}
-    .dvojice{grid-template-columns:1fr;gap:0}
-  }
-  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
-</style>
+<title>Kronika – kniha, kterou si tvoje postava píše sama · WoW Forever</title>
+<meta name="description" content="Kronika je doplněk pro WoW Forever: kniha, kterou si tvoje postava píše sama, zatímco hraješ. Příběh dne, bestiář, mapy zemí, pivní pas, kumpáni a odznaky. Česky, slovensky a anglicky.">
+<meta name="theme-color" content="#383d44">
+<link rel="canonical" href="https://kronikabook.eu/">
+<link rel="alternate" hreflang="cs" href="https://kronikabook.eu/">
+<link rel="alternate" hreflang="en" href="https://kronikabook.eu/en/">
+<link rel="alternate" hreflang="x-default" href="https://kronikabook.eu/">
+<meta property="og:url" content="https://kronikabook.eu/">
+<script>(function(){try{var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}if(q!=='cs'&&q!=='en')q=null;if(q){try{localStorage.setItem('kronika-lang',q)}catch(e){}}var s=null;try{s=localStorage.getItem('kronika-lang')}catch(e){}var l=q||s;if(!l){var n=(navigator.languages&&navigator.languages[0])||navigator.language||'';l=/^(cs|sk)/i.test(n)?'cs':'en'}if(l==='en'){location.replace('en/')}else if(q){try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}}}catch(e){}})();</script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kronika">
+<meta property="og:title" content="Kronika – kniha, kterou si tvoje postava píše sama">
+<meta property="og:description" content="Kronika je doplněk pro WoW Forever: kniha, kterou si tvoje postava píše sama, zatímco hraješ. Příběh dne, bestiář, mapy zemí, pivní pas, kumpáni a odznaky. Česky, slovensky a anglicky.">
+<meta property="og:image" content="https://kronikabook.eu/assets/og-cs.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Červená pečeť s knihou, nápis Kronika a ukázka stránky z knihy">
+<meta property="og:locale" content="cs_CZ">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/KronikaSerif-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="assets/kronika.css?v=d4b2ec72">
 </head>
-<body>
-<main class="kniha">
-  <div class="stitek" aria-hidden="true">KRONIKA</div>
-
-  <div class="jazyk" role="group" aria-label="Jazyk / Language">
-    <button type="button" data-lang="cs" lang="cs" aria-pressed="true">CZ</button>
-    <span class="tecka" aria-hidden="true">·</span>
-    <button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button>
+<body class="s-uvod">
+<a class="preskocit" href="#obsah">Přeskočit na obsah</a>
+<div class="stranka">
+  <nav class="zalozky" aria-label="Záložky knihy">
+    <a class="zalozka z-hub" href="./?lang=cs" aria-current="page"><img src="assets/img/ikony/home.webp" width="17" height="17" alt="">Úvod</a>
+    <a class="zalozka z-story" href="vzkazy/"><img src="assets/img/ikony/quill.webp" width="17" height="17" alt="">Kniha vzkazů</a>
+    <span class="mezera" aria-hidden="true"></span>
+    <a class="zalozka z-pass" href="https://www.curseforge.com/wow/addons/kronika" rel="noopener"><img src="assets/img/ikony/hasbook.webp" width="17" height="17" alt="">Stáhnout</a>
+    <a class="zalozka z-badges" href="https://discord.gg/kEUTac6N9U" rel="noopener"><img src="assets/img/ikony/people.webp" width="17" height="17" alt="">Discord</a>
+  </nav>
+  <main id="obsah">
+    <div class="kniha kniha-hlavni">
+      <div class="stitek" aria-hidden="true"><span>KRONIKA</span></div>
+      <p class="ramec-text">Kronika · doplněk pro WoW Forever</p>
+      <p class="jazyk"><a href="./?lang=cs" hreflang="cs" lang="cs" data-jazyk="cs" aria-current="true">CZ</a><span class="tecka" aria-hidden="true">·</span><a href="en/" hreflang="en" lang="en" data-jazyk="en">EN</a></p>
+      <div class="dvoustrana">
+        <section class="strana strana-l">
+<img class="pecet" src="assets/img/pecet.webp" width="128" height="128" alt="">
+<h1 class="nadpis-velky">Kronika</h1>
+<p class="podtitul">kniha, kterou si tvoje postava píše sama</p>
+<span class="ozdoba" aria-hidden="true"></span>
+<p>Každý herní den je jedna kapitola. Kronika zapíše, kudy vedla cesta, s kým se tvoje postava bila, jak umřela nebo kam a s kým to pak šla zapít. Žádný suchý výpis – vypráví tvoje postava vlastním hlasem a s trochou humoru. Ty nemusíš psát nic.</p>
+<p>Píše česky, slovensky a anglicky. Česky navíc i moravsky nebo vznešeně.</p>
+<p class="tlacitka">
+  <a class="tlacitko" href="https://www.curseforge.com/wow/addons/kronika" rel="noopener"><img src="assets/img/ikony/hasbook.webp" width="20" height="20" alt="">Stáhnout na CurseForge</a>
+  <a class="tlacitko druhe" href="https://discord.gg/kEUTac6N9U" rel="noopener"><img src="assets/img/ikony/people.webp" width="20" height="20" alt="">Discord</a>
+</p>
+<p class="drobne">Doplněk pro WoW Forever · zdarma</p>
+<p class="rukou">Každá postava má svůj příběh. Jaký bude ten tvůj?</p>
+        </section>
+        <section class="strana strana-p">
+<h2 class="sekce-stitek">Co v ní najdeš</h2>
+<ul class="kapitoly">
+  <li class="kapitola"><span class="cip" style="--c:#704366"><img src="assets/img/ikony/home.webp" width="18" height="18" alt=""></span><div><b>Úvod</b><span class="kp">co se dnes stalo a co nového přibylo</span></div></li>
+  <li class="kapitola"><span class="cip" style="--c:#436b4e"><img src="assets/img/ikony/list.webp" width="18" height="18" alt=""></span><div><b>Obsah</b><span class="kp">všechny dny na jednom místě, oblíbené s hvězdičkou a tvé poznámky</span></div></li>
+  <li class="kapitola"><span class="cip" style="--c:#a13828"><img src="assets/img/ikony/quill.webp" width="18" height="18" alt=""></span><div><b>Příběh</b><span class="kp">každý den jako stránka z knihy, s kresbami, večerním zápisem a shrnutím měsíce</span></div></li>
+  <li class="kapitola"><span class="cip" style="--c:#2b6b70"><img src="assets/img/ikony/seal.webp" width="18" height="18" alt=""></span><div><b>Pověst</b><span class="kp">každá frakce se svou pečetí</span></div></li>
+  <li class="kapitola"><span class="cip" style="--c:#8e5b2e"><img src="assets/img/ikony/hammer.webp" width="18" height="18" alt=""></span><div><b>Řemesla</b><span class="kp">postup, recepty, výrobky a atlas surovin s obrázky</span></div></li>
+  <li class="kapitola"><span class="cip" style="--c:#667636"><img src="assets/img/ikony/chest.webp" width="18" height="18" alt=""></span><div><b>Sbírky</b><span class="kp">bestiář s kresbami, dungeony a raidy, pokladnice a cestopis s mapami 50 zemí, které se odkrývají, jak objevuješ</span></div></li>
+  <li class="kapitola"><span class="cip" style="--c:#9b4860"><img src="assets/img/ikony/people.webp" width="18" height="18" alt=""></span><div><b>Kumpáni</b><span class="kp">pocestní i staří známí a co jste spolu zažili</span></div></li>
+  <li class="kapitola"><span class="cip" style="--c:#b18128"><img src="assets/img/ikony/mug.webp" width="18" height="18" alt=""></span><div><b>Pivní pas</b><span class="kp">razítka hospod, nápojový lístek a hodnocení</span></div></li>
+  <li class="kapitola"><span class="cip" style="--c:#3b5e83"><img src="assets/img/ikony/medal.webp" width="18" height="18" alt=""></span><div><b>Odznaky</b><span class="kp">přes 400 odznaků, některé tajné</span></div></li>
+  <li class="kapitola"><span class="cip" style="--c:#635e56"><img src="assets/img/ikony/chart.webp" width="18" height="18" alt=""></span><div><b>Statistiky</b><span class="kp">rekordy, hřbitov a čísla tvé cesty</span></div></li>
+</ul>
+<div class="poznamka"><p class="sekce-stitek">Poznámka</p><p>Každá postava si píše vlastní knihu – kolik postav, tolik kronik.</p></div>
+        </section>
+      </div>
+      <span class="stuha" aria-hidden="true"></span>
+    </div>
+<section class="ukazky" aria-labelledby="galerie-nadpis">
+  <h2 class="nadpis-venku" id="galerie-nadpis">Nahlédni do knihy</h2>
+  <p class="podtitul-venku">obrázky jsou z anglické verze, česky a slovensky vypadá kniha stejně</p>
+  <span class="ozdoba" aria-hidden="true"></span>
+  <div class="galerie">
+    <figure><a href="assets/galerie/01-home.webp" data-popis="Úvod – co se dnes stalo a co přibylo"><img src="assets/galerie/01-home-maly.webp" width="720" height="457" alt="Úvod – co se dnes stalo a co přibylo" loading="lazy" decoding="async"></a><figcaption><b>Úvod</b><span>co se dnes stalo a co přibylo</span></figcaption></figure>
+    <figure><a href="assets/galerie/02-story.webp" data-popis="Příběh – den zapsaný jako stránka z knihy"><img src="assets/galerie/02-story-maly.webp" width="720" height="457" alt="Příběh – den zapsaný jako stránka z knihy" loading="lazy" decoding="async"></a><figcaption><b>Příběh</b><span>den zapsaný jako stránka z knihy</span></figcaption></figure>
+    <figure><a href="assets/galerie/03-bestiary.webp" data-popis="Bestiář – potvory, které jsi potkal, s kresbami"><img src="assets/galerie/03-bestiary-maly.webp" width="720" height="457" alt="Bestiář – potvory, které jsi potkal, s kresbami" loading="lazy" decoding="async"></a><figcaption><b>Bestiář</b><span>potvory, které jsi potkal, s kresbami</span></figcaption></figure>
+    <figure><a href="assets/galerie/04-boss-card.webp" data-popis="Karta bosse – co o něm víš a co z něj padlo"><img src="assets/galerie/04-boss-card-maly.webp" width="720" height="457" alt="Karta bosse – co o něm víš a co z něj padlo" loading="lazy" decoding="async"></a><figcaption><b>Karta bosse</b><span>co o něm víš a co z něj padlo</span></figcaption></figure>
+    <figure><a href="assets/galerie/05-map.webp" data-popis="Cestopis – mapa, která se odkrývá, jak objevuješ"><img src="assets/galerie/05-map-maly.webp" width="720" height="457" alt="Cestopis – mapa, která se odkrývá, jak objevuješ" loading="lazy" decoding="async"></a><figcaption><b>Cestopis</b><span>mapa, která se odkrývá, jak objevuješ</span></figcaption></figure>
+    <figure><a href="assets/galerie/06-professions.webp" data-popis="Řemesla – postup, atlas surovin a co o řemesle víš"><img src="assets/galerie/06-professions-maly.webp" width="720" height="457" alt="Řemesla – postup, atlas surovin a co o řemesle víš" loading="lazy" decoding="async"></a><figcaption><b>Řemesla</b><span>postup, atlas surovin a co o řemesle víš</span></figcaption></figure>
+    <figure><a href="assets/galerie/07-badges.webp" data-popis="Odznaky – přes 400, některé tajné"><img src="assets/galerie/07-badges-maly.webp" width="720" height="457" alt="Odznaky – přes 400, některé tajné" loading="lazy" decoding="async"></a><figcaption><b>Odznaky</b><span>přes 400, některé tajné</span></figcaption></figure>
+    <figure><a href="assets/galerie/08-beer-passport.webp" data-popis="Pivní pas – razítka hospod a hodnocení"><img src="assets/galerie/08-beer-passport-maly.webp" width="720" height="457" alt="Pivní pas – razítka hospod a hodnocení" loading="lazy" decoding="async"></a><figcaption><b>Pivní pas</b><span>razítka hospod a hodnocení</span></figcaption></figure>
+    <figure><a href="assets/galerie/09-companions.webp" data-popis="Kumpáni – s kým jsi táhl světem"><img src="assets/galerie/09-companions-maly.webp" width="720" height="457" alt="Kumpáni – s kým jsi táhl světem" loading="lazy" decoding="async"></a><figcaption><b>Kumpáni</b><span>s kým jsi táhl světem</span></figcaption></figure>
   </div>
-
-  <header>
-    <h1 class="skryte" data-t="titulek">Kronika – Kniha vzkazů</h1>
-    <p class="podtitul" data-t="podtitul">Kniha vzkazů</p>
-    <p class="uvod" data-t="uvod">Našel jsi v Kronice chybu, napadlo tě vylepšení, nebo jen chceš něco vzkázat? Napiš to sem – zpráva dorazí rovnou autorovi.</p>
-  </header>
-
-  <div class="predel" aria-hidden="true"><span></span></div>
-
-  <form id="formular" action="https://api.web3forms.com/submit" method="POST" novalidate>
-    <input type="hidden" name="access_key" value="3cbfe32f-8bb7-4cc2-bedb-4ec84eb96f32">
-    <input type="hidden" name="subject" value="Kronika – nový vzkaz">
-    <input type="hidden" name="from_name" value="Kronika – Kniha vzkazů">
-    <input type="checkbox" name="botcheck" class="skryte" tabindex="-1" autocomplete="off" aria-hidden="true">
-
-    <fieldset>
-      <legend data-t="otazka">Co mi chceš napsat?</legend>
-      <div class="druhy">
-        <label class="druh">
-          <input type="radio" name="Druh" value="Chyba" checked>
-          <span class="zalozka"><span class="nazev" data-t="chyba">Chyba</span><span class="co" data-t="chybaCo">něco nefunguje</span></span>
-        </label>
-        <label class="druh">
-          <input type="radio" name="Druh" value="Nápad">
-          <span class="zalozka"><span class="nazev" data-t="napad">Nápad</span><span class="co" data-t="napadCo">vylepšení</span></span>
-        </label>
-        <label class="druh">
-          <input type="radio" name="Druh" value="Vzkaz">
-          <span class="zalozka"><span class="nazev" data-t="vzkaz">Vzkaz</span><span class="co" data-t="vzkazCo">cokoli jiného</span></span>
-        </label>
-      </div>
-    </fieldset>
-
-    <div class="dvojice" id="proChybu">
-      <div class="pole">
-        <label class="popisek" for="verze"><span data-t="verze">Verze Kroniky</span> <span class="nepovinne" data-t="nepov">(nepovinné)</span></label>
-        <input type="text" id="verze" name="Verze Kroniky" data-t-ph="verzePh" placeholder="např. 2.7.2" maxlength="20" autocomplete="off">
-      </div>
-      <div class="pole">
-        <label class="popisek" for="postava"><span data-t="postava">Postava</span> <span class="nepovinne" data-t="nepov">(nepovinné)</span></label>
-        <input type="text" id="postava" name="Postava" data-t-ph="postavaPh" placeholder="rasa, povolání, úroveň" maxlength="60" autocomplete="off">
-      </div>
-    </div>
-
-    <div class="pole">
-      <label class="popisek" for="zprava" data-t="zprava">Zpráva</label>
-      <textarea id="zprava" name="Zpráva" required maxlength="5000"></textarea>
-      <p class="rada" id="rada"></p>
-    </div>
-
-    <div class="dvojice">
-      <div class="pole">
-        <label class="popisek" for="prezdivka"><span data-t="prezdivka">Přezdívka</span> <span class="nepovinne" data-t="nepov">(nepovinné)</span></label>
-        <input type="text" id="prezdivka" name="Přezdívka" maxlength="40" autocomplete="nickname">
-      </div>
-      <div class="pole">
-        <label class="popisek" for="email"><span data-t="email">E-mail</span> <span class="nepovinne" data-t="nepov">(nepovinné)</span></label>
-        <input type="email" id="email" name="email" maxlength="120" autocomplete="email" data-t-ph="emailPh" placeholder="jen když chceš odpověď">
-      </div>
-    </div>
-    <p class="rada" data-t="emailPozn">E-mail uvidí jen autor, nikde se nezobrazí.</p>
-
-    <div class="odeslat-radek">
-      <button type="submit" class="tlacitko" id="odeslat" data-t="odeslat">Odeslat</button>
-    </div>
-    <p class="stav" id="stav" role="status" aria-live="polite"></p>
-  </form>
-
-  <div class="dekujeme" id="dekujeme" hidden>
-    <h2 data-t="diky">Díky!</h2>
-    <p id="dekujemeText"></p>
-    <button type="button" class="tlacitko" id="dalsi" data-t="dalsi">Napsat další</button>
+</section>
+<div class="kniha kniha-druha">
+  <div class="dvoustrana">
+    <section class="strana strana-l">
+      <h2 class="sekce-stitek">Jak začít</h2>
+      <ol class="kroky">
+      <li>Stáhni Kroniku z <a href="https://www.curseforge.com/wow/addons/kronika" rel="noopener">CurseForge</a>. Nejsnazší je aplikace CurseForge, která ji nainstaluje sama.</li>
+      <li>Spusť hru. Při prvním přihlášení se Kronika zeptá, v jakém jazyce má psát.</li>
+      <li>Knihu otevřeš příkazem <code>/kron</code>, kliknutím na červenou pečeť (na obrazovce nebo u minimapy), nebo vlastní klávesou v klávesových zkratkách hry (oddíl Kronika).</li>
+      <li>Hraj. Kniha se píše sama – večer si ji otevři a přečti, co jsi zažil.</li>
+      </ol>
+    </section>
+    <section class="strana strana-p">
+      <h2 class="sekce-stitek">Kniha vzkazů</h2>
+      <p>Našel jsi chybu, napadlo tě vylepšení, nebo chceš jen něco vzkázat? Napiš do knihy vzkazů – zpráva dorazí rovnou autorovi.</p>
+      <p class="tlacitka vlevo"><a class="tlacitko" href="vzkazy/"><img src="assets/img/ikony/quill.webp" width="20" height="20" alt="">Napsat vzkaz</a></p>
+      <p>Novinky, nápady a debaty najdeš také na <a href="https://discord.gg/kEUTac6N9U" rel="noopener">Discordu Kroniky</a>.</p>
+      <h2 class="sekce-stitek">O Kronice</h2>
+      <p>Kroniku píše Valvetro, hráč WoW Forever, s pomocí umělé inteligence – kód, texty i kresby. Pořád se něco opravuje, vylepšuje a přidává, a tak pomůže každý postřeh.</p>
+    </section>
   </div>
+</div>
 
-  <!--
-    PODPORA (QR kód) – připraveno na později.
-    Až bude odkaz (Ko-fi / PayPal.me): smazat atribut „hidden“, doplnit odkaz do href
-    a nahrát vedle index.html obrázek qr.png.
-  -->
-  <section class="podpora" id="podpora" hidden>
-    <div class="predel" aria-hidden="true"><span></span></div>
-    <h2 data-t="podpora">Podpora</h2>
-    <p data-t="podporaText">Jestli tě Kronika baví a chceš autorovi přispět na pivečko, budu rád.</p>
-    <a class="tlacitko" href="#" target="_blank" rel="noopener" data-t="prispet">Přispět</a>
-    <img src="qr.png" data-t-alt="qrAlt" alt="QR kód pro příspěvek" width="150" height="150" loading="lazy">
-  </section>
-
-  <footer>Kronika (Forever) · by Valvetro</footer>
-</main>
-
-<script>
-(function(){
-  /* ---------- texty CZ / EN ---------- */
-  var T = {
-    cs: {
-      dokument: 'Kronika – Kniha vzkazů',
-      titulek: 'Kronika – Kniha vzkazů',
-      podtitul: 'Kniha vzkazů',
-      uvod: 'Našel jsi v Kronice chybu, napadlo tě vylepšení, nebo jen chceš něco vzkázat? Napiš to sem – zpráva dorazí rovnou autorovi.',
-      otazka: 'Co mi chceš napsat?',
-      chyba: 'Chyba', chybaCo: 'něco nefunguje',
-      napad: 'Nápad', napadCo: 'vylepšení',
-      vzkaz: 'Vzkaz', vzkazCo: 'cokoli jiného',
-      verze: 'Verze Kroniky', verzePh: 'např. 2.7.2',
-      postava: 'Postava', postavaPh: 'rasa, povolání, úroveň',
-      nepov: '(nepovinné)',
-      zprava: 'Zpráva',
-      prezdivka: 'Přezdívka',
-      email: 'E-mail', emailPh: 'jen když chceš odpověď',
-      emailPozn: 'E-mail uvidí jen autor, nikde se nezobrazí.',
-      odeslat: 'Odeslat', odesilam: 'Odesílám…',
-      diky: 'Díky!', dalsi: 'Napsat další',
-      chybiZprava: 'Napiš prosím nejdřív zprávu.',
-      spatnyEmail: 'E-mail nevypadá správně – oprav ho, nebo ho nech prázdný.',
-      nepovedlo: 'Odeslání se nepovedlo{m}. Zkus to prosím znovu.',
-      bezSite: 'Odeslání se nepovedlo – zkontroluj připojení a zkus to znovu.',
-      podpora: 'Podpora',
-      podporaText: 'Jestli tě Kronika baví a chceš autorovi přispět na pivečko, budu rád.',
-      prispet: 'Přispět', qrAlt: 'QR kód pro příspěvek',
-      druhy: {
-        'Chyba': { ph: 'Co se stalo a při čem? Co Kronika zapsala nebo ukázala špatně?',
-                   rada: 'Pokud hra ukázala chybové hlášení, klidně ho vlož celé.',
-                   diky: 'Hlášení chyby je na cestě. Díky, že pomáháš Kroniku vylepšit.' },
-        'Nápad': { ph: 'Co by v Kronice mělo přibýt nebo fungovat jinak?',
-                   rada: 'Čím konkrétněji, tím líp – i malý nápad se počítá.',
-                   diky: 'Nápad je na cestě. Díky, autor si ho rád přečte.' },
-        'Vzkaz': { ph: 'Cokoli, co chceš autorovi vzkázat…',
-                   rada: '',
-                   diky: 'Vzkaz je na cestě a autor si ho přečte.' }
-      }
-    },
-    en: {
-      dokument: 'Kronika – Message Book',
-      titulek: 'Kronika – Message Book',
-      podtitul: 'Message Book',
-      uvod: 'Found a bug in Kronika, thought of an improvement, or just want to say something? Write it here – it goes straight to the author.',
-      otazka: 'What would you like to send?',
-      chyba: 'Bug', chybaCo: 'not working',
-      napad: 'Idea', napadCo: 'improvement',
-      vzkaz: 'Message', vzkazCo: 'anything else',
-      verze: 'Kronika version', verzePh: 'e.g. 2.7.2',
-      postava: 'Character', postavaPh: 'race, class, level',
-      nepov: '(optional)',
-      zprava: 'Message',
-      prezdivka: 'Nickname',
-      email: 'E-mail', emailPh: 'only if you want a reply',
-      emailPozn: 'Only the author will see your e-mail; it isn’t shown anywhere.',
-      odeslat: 'Send', odesilam: 'Sending…',
-      diky: 'Thank you!', dalsi: 'Write another',
-      chybiZprava: 'Please write a message first.',
-      spatnyEmail: 'That e-mail doesn’t look right – fix it or leave it empty.',
-      nepovedlo: 'Sending failed{m}. Please try again.',
-      bezSite: 'Sending failed – check your connection and try again.',
-      podpora: 'Support',
-      podporaText: 'If you enjoy Kronika and want to buy the author a beer, it’s much appreciated.',
-      prispet: 'Donate', qrAlt: 'QR code for donations',
-      druhy: {
-        'Chyba': { ph: 'What happened, and while doing what? What did Kronika record or show wrong?',
-                   rada: 'If the game showed an error message, feel free to paste it in full.',
-                   diky: 'Your bug report is on its way. Thanks for helping make Kronika better.' },
-        'Nápad': { ph: 'What should Kronika add or do differently?',
-                   rada: 'The more specific, the better – even a small idea counts.',
-                   diky: 'Your idea is on its way. Thanks – the author will be glad to read it.' },
-        'Vzkaz': { ph: 'Anything you’d like to tell the author…',
-                   rada: '',
-                   diky: 'Your message is on its way and the author will read it.' }
-      }
-    }
-  };
-
-  var form = document.getElementById('formular');
-  var stav = document.getElementById('stav');
-  var tlacitko = document.getElementById('odeslat');
-  var zprava = document.getElementById('zprava');
-  var rada = document.getElementById('rada');
-  var proChybu = document.getElementById('proChybu');
-  var dekujeme = document.getElementById('dekujeme');
-  var dekujemeText = document.getElementById('dekujemeText');
-  var posledniDruh = 'Vzkaz';
-
-  /* ---------- jazyk ---------- */
-  function zjistiJazyk(){
-    try {
-      var p = new URLSearchParams(location.search).get('lang');
-      if (p === 'cs' || p === 'en') return p;
-    } catch(e){}
-    try {
-      var ulozeny = localStorage.getItem('kronika-lang');
-      if (ulozeny === 'cs' || ulozeny === 'en') return ulozeny;
-    } catch(e){}
-    var nav = (navigator.languages && navigator.languages[0]) || navigator.language || 'cs';
-    return /^(cs|sk)/i.test(nav) ? 'cs' : 'en';
-  }
-  var jazyk = zjistiJazyk();
-  function t(k){ return T[jazyk][k]; }
-
-  function nastavJazyk(l, ulozit){
-    jazyk = l;
-    document.documentElement.lang = l;
-    document.title = t('dokument');
-    document.querySelectorAll('[data-t]').forEach(function(el){ el.textContent = t(el.getAttribute('data-t')); });
-    document.querySelectorAll('[data-t-ph]').forEach(function(el){ el.placeholder = t(el.getAttribute('data-t-ph')); });
-    document.querySelectorAll('[data-t-alt]').forEach(function(el){ el.alt = t(el.getAttribute('data-t-alt')); });
-    document.querySelectorAll('.jazyk button').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-lang') === l ? 'true' : 'false'); });
-    prepni();
-    if (!dekujeme.hidden) dekujemeText.textContent = T[l].druhy[posledniDruh].diky;
-    if (stav.textContent) ukazStav('');
-    if (ulozit){
-      try { localStorage.setItem('kronika-lang', l); } catch(e){}
-      try {
-        var u = new URL(location.href);
-        u.searchParams.set('lang', l);
-        history.replaceState(null, '', u);
-      } catch(e){}
-    }
-  }
-  document.querySelectorAll('.jazyk button').forEach(function(b){
-    b.addEventListener('click', function(){ nastavJazyk(b.getAttribute('data-lang'), true); });
-  });
-
-  /* ---------- druh zprávy ---------- */
-  function druh(){
-    var v = form.querySelector('input[name="Druh"]:checked');
-    return v ? v.value : 'Vzkaz';
-  }
-  function prepni(){
-    var d = druh(), x = T[jazyk].druhy[d];
-    zprava.placeholder = x.ph;
-    rada.textContent = x.rada;
-    rada.hidden = !x.rada;
-    var jeChyba = d === 'Chyba';
-    proChybu.hidden = !jeChyba;
-    proChybu.querySelectorAll('input').forEach(function(i){ i.disabled = !jeChyba; });
-  }
-  form.querySelectorAll('input[name="Druh"]').forEach(function(r){ r.addEventListener('change', prepni); });
-
-  function ukazStav(text, chyba){
-    stav.textContent = text;
-    stav.className = 'stav' + (chyba ? ' chyba' : '');
-  }
-
-  /* ---------- odeslání ---------- */
-  form.addEventListener('submit', function(e){
-    e.preventDefault();
-    ukazStav('');
-
-    if (!zprava.value.trim()){
-      ukazStav(t('chybiZprava'), true);
-      zprava.focus();
-      return;
-    }
-    var email = document.getElementById('email');
-    if (email.value.trim() && !email.checkValidity()){
-      ukazStav(t('spatnyEmail'), true);
-      email.focus();
-      return;
-    }
-
-    var data = {};
-    new FormData(form).forEach(function(hodnota, klic){
-      hodnota = String(hodnota).trim();
-      if (hodnota !== '') data[klic] = hodnota;
-    });
-    var d = druh();
-    var prezdivka = data['Přezdívka'];
-    data.subject = 'Kronika · ' + d + (prezdivka ? ' · ' + prezdivka : '') + (jazyk === 'en' ? ' · EN' : '');
-    if (jazyk === 'en') data['Jazyk'] = 'angličtina (pisatel psal anglicky)';
-
-    tlacitko.disabled = true;
-    tlacitko.textContent = t('odesilam');
-
-    fetch('https://api.web3forms.com/submit', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify(data)
-    })
-    .then(function(res){
-      return res.json().catch(function(){ return {}; }).then(function(json){ return { ok: res.status === 200, json: json }; });
-    })
-    .then(function(v){
-      if (v.ok){
-        posledniDruh = d;
-        dekujemeText.textContent = T[jazyk].druhy[d].diky;
-        form.hidden = true;
-        dekujeme.hidden = false;
-        form.reset();
-        prepni();
-      } else {
-        var m = v.json && v.json.message ? ' (' + v.json.message + ')' : '';
-        ukazStav(t('nepovedlo').replace('{m}', m), true);
-      }
-    })
-    .catch(function(){
-      ukazStav(t('bezSite'), true);
-    })
-    .finally(function(){
-      tlacitko.disabled = false;
-      tlacitko.textContent = t('odeslat');
-    });
-  });
-
-  document.getElementById('dalsi').addEventListener('click', function(){
-    dekujeme.hidden = true;
-    form.hidden = false;
-    ukazStav('');
-    zprava.focus();
-  });
-
-  nastavJazyk(jazyk, false);
-})();
-</script>
+<dialog class="prohlizec" id="prohlizec" aria-label="Nahlédni do knihy"><img alt=""><p></p><button type="button" class="zavrit" aria-label="Zavřít">×</button><button type="button" class="zpet" aria-label="Předchozí obrázek">‹</button><button type="button" class="dal" aria-label="Další obrázek">›</button></dialog>
+  </main>
+  <footer class="paticka">
+    <p><b>Kronika · by Valvetro</b></p>
+    <p>Neoficiální fan addon. World of Warcraft a Blizzard Entertainment jsou ochranné známky nebo registrované ochranné známky společnosti Blizzard Entertainment, Inc. v USA a dalších zemích.</p>
+    <p>Web nepoužívá cookies ani analytiku.</p>
+  </footer>
+</div>
+<script src="assets/kronika.js?v=d4b2ec72" defer></script>
 </body>
 </html>
