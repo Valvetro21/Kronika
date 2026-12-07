@@ -1,0 +1,356 @@
+/* Kronika – vzhled webu kronikabook.eu: kniha jako ve hře dnes (Book.lua 2.8: vazba Media/Cover, štítek
+   TitlePlate, stužka Ribbon, záložky ChapterTab v barvách kapitol), písma z addonu. */
+
+@font-face{font-family:"Kronika Serif";src:url("fonts/KronikaSerif-Regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Kronika Serif";src:url("fonts/KronikaSerif-Bold.ttf") format("truetype");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Kronika Serif";src:url("fonts/KronikaSerif-Italic.ttf") format("truetype");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Ms Madi";src:url("fonts/MsMadi-Regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
+
+:root{
+  --slate:#383d44;
+  --ink:#3d2414;          /* INK ve hře */
+  --ink-soft:#7a5a3a;     /* SOFT, o kousek tmavší kvůli čitelnosti */
+  --head:#592917;         /* nadpisy */
+  --red:#781a12;          /* RED */
+  --red-2:#8f1c17;        /* kosočtverec ozdoby */
+  --gold:#c9a04e;
+  --gold-light:#fad173;   /* nápis na štítku (Book.lua 0.98, 0.82, 0.45) */
+  --frame-text:#dbb57a;   /* text na vazbě (0.86, 0.71, 0.48) */
+  --parch:#ecdebe;
+  --note:#f4edd6;
+  --hand:#1f2950;         /* modrý inkoust ručních poznámek */
+  --line:rgba(61,36,20,.16);
+  --kuze:url("img/kuze.webp");
+}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;min-height:100vh;
+  font-family:"Kronika Serif",Georgia,"Times New Roman",serif;
+  font-size:18px;line-height:1.55;color:var(--ink);
+  background:
+    radial-gradient(ellipse 75% 55% at 50% 22%,rgba(255,255,255,.07),transparent 70%),
+    radial-gradient(ellipse at 50% 115%,rgba(0,0,0,.45),transparent 60%),
+    var(--slate);
+  background-attachment:fixed;
+}
+body::before{ /* jemné zrno, ať přechod nemá schody */
+  content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;z-index:0;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+a{color:var(--red)}
+a:hover{color:var(--red-2)}
+:focus-visible{outline:2px solid var(--gold-light);outline-offset:3px}
+.strana :focus-visible{outline-color:var(--red)}
+p{margin:0 0 .8em}
+code{font-family:inherit;font-weight:700;background:rgba(61,36,20,.08);padding:0 .3em;border-radius:3px;white-space:nowrap}
+
+.preskocit{position:absolute;left:-9999px;top:8px;z-index:20;padding:8px 14px;background:var(--note);color:var(--ink);border-radius:4px}
+.preskocit:focus{left:8px}
+.skryte{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+
+/* ---------- rozvržení: kniha a záložky vpravo jako ve hře ---------- */
+.stranka{position:relative;z-index:1;max-width:1300px;margin:0 auto;padding:70px 196px 36px 52px}
+
+/* vazba: Media/Cover v devíti dílech – rohy s kováním 1 : 1, hrany a stránky se natáhnou (prošití zůstane rovné) */
+.kniha{position:relative}
+.kniha::before{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  border-style:solid;border-color:transparent;border-width:64px 60px 72px 60px;
+  border-image:url("img/vazba.webp") 64 60 72 60 fill stretch;
+  filter:drop-shadow(0 16px 24px rgba(0,0,0,.5));
+}
+.kniha-list::before{border-image-source:url("img/vazba-list.webp")}
+/* okraj listů znovu přes kořeny záložek (Book.lua „lip“): záložky vycházejí zpod stránek */
+.kniha-hlavni::after{
+  content:"";position:absolute;z-index:3;top:64px;bottom:72px;right:25px;width:23px;pointer-events:none;
+  background:url("img/okraj.webp") center/100% 100% no-repeat;
+  box-shadow:6px 0 7px -4px rgba(0,0,0,.55);
+}
+.dvoustrana{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;min-height:600px}
+.strana{min-width:0;padding:60px 64px 58px 72px}
+.strana-p{padding:60px 78px 58px 64px}
+.kniha-list .strana{padding:60px 72px 58px}
+
+/* štítek s nápisem přes horní hranu (Book.lua: 300 × 61, 18 nad knihou) */
+.stitek{
+  position:absolute;z-index:5;top:-19px;left:50%;transform:translateX(-50%);
+  width:324px;height:66px;display:flex;align-items:center;justify-content:center;
+  background:url("img/stitek.webp") center/100% 100% no-repeat;
+}
+.stitek span{display:block;transform:translateY(-3px);font-weight:700;font-size:22.5px;letter-spacing:.36em;margin-right:-.36em;color:var(--gold-light);text-shadow:1px 1px 0 #1a0503}
+/* na kůži pod prošitím: vlevo kdo píše (tady název webu), vpravo jazyk */
+.ramec-text,.jazyk{position:absolute;z-index:3;top:9px;margin:0;font-size:13.5px;line-height:20px;color:var(--frame-text);text-shadow:0 1px 1px rgba(0,0,0,.6)}
+.ramec-text{left:60px;font-style:italic}
+.jazyk{right:60px;font-weight:700;letter-spacing:.12em}
+.jazyk a{color:var(--frame-text);text-decoration:none;opacity:.72;padding:0 3px;border-bottom:1px solid transparent}
+.jazyk a:hover{opacity:1;color:var(--gold-light)}
+.jazyk a[aria-current]{opacity:1;color:var(--gold-light);border-bottom-color:var(--gold-light)}
+.jazyk .tecka{opacity:.5;padding:0 2px}
+/* stužka zpod štítku přes stránky, konec visí pod knihou (Book.lua: 14 vpravo od hřbetu) */
+.stuha{position:absolute;z-index:3;left:calc(50% + 15px);top:15px;bottom:-26px;width:24px;pointer-events:none;background:url("img/stuha.webp") center/100% 100% no-repeat}
+
+/* záložky: ChapterTab obarvený barvou kapitoly; kořen pod okrajem listů, otevřená delší a se zlatým okrajem */
+.zalozky{position:absolute;z-index:2;top:154px;left:calc(100% - 230px);width:200px;display:flex;flex-direction:column;align-items:flex-start;gap:7px}
+.zalozky .mezera{height:24px}
+.zalozka{
+  position:relative;display:flex;align-items:center;gap:7px;
+  width:160px;height:36px;padding:0 10px 0 19px;
+  font-weight:700;font-size:14.5px;line-height:1.1;color:#ebd49e;text-decoration:none;white-space:nowrap;
+  text-shadow:1px 1px 0 rgba(20,10,3,.9);
+  background-position:center;background-size:100% 100%;background-repeat:no-repeat;
+  filter:drop-shadow(0 2px 3px rgba(0,0,0,.35));
+  transition:filter .15s;
+}
+.zalozka img{width:17px;height:17px;flex:none;opacity:.8}
+.zalozka:hover{color:#ebd49e;filter:brightness(1.19) drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+.zalozka[aria-current="page"]{width:173px;color:#fce6a8}
+.zalozka[aria-current="page"] img{opacity:1}
+
+/* ---------- písmo a drobné prvky stránek ---------- */
+.nadpis-velky{margin:2px 0 0;text-align:center;font-weight:700;font-size:46px;line-height:1.1;color:var(--head)}
+.nadpis-velky.mensi{font-size:32px}
+.nadpis{margin:0;text-align:center;font-weight:700;font-size:32px;line-height:1.15;color:var(--head)}
+.podtitul{margin:5px 0 0;text-align:center;font-style:italic;font-size:18.5px;color:var(--ink-soft)}
+.ozdoba{display:block;width:300px;max-width:80%;height:19px;margin:14px auto 22px;background:url("img/ozdoba.webp") center/100% 100% no-repeat}
+.sekce-stitek{
+  margin:0 0 10px;padding:0 0 6px;border-bottom:1px solid var(--line);
+  font-size:13.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;line-height:1.3;color:var(--red);
+}
+* + .sekce-stitek{margin-top:26px}
+.na-stred{text-align:center}
+.pecet{display:block;width:128px;height:128px;margin:0 auto 4px;filter:drop-shadow(0 5px 6px rgba(0,0,0,.35))}
+.drobne{text-align:center;font-size:15px;font-style:italic;color:var(--ink-soft);margin:4px 0 0}
+.rukou{
+  margin:24px 0 0;text-align:center;
+  font-family:"Ms Madi","Kronika Serif",cursive;font-size:35px;line-height:1.2;color:var(--hand);
+  transform:rotate(-2deg);
+}
+
+/* tlačítka z kůže se zlatým okrajem */
+.tlacitka{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:22px 0 6px}
+.tlacitka.vlevo{justify-content:flex-start;margin:14px 0 18px}
+.tlacitko{
+  display:inline-flex;align-items:center;gap:9px;cursor:pointer;
+  padding:11px 22px 10px;
+  font-family:inherit;font-weight:700;font-size:15px;letter-spacing:.11em;text-transform:uppercase;line-height:1.2;
+  color:var(--gold-light);text-decoration:none;text-shadow:0 1px 1px rgba(0,0,0,.6);
+  background:#a33a25 var(--kuze);background-blend-mode:multiply;
+  border:2px solid var(--gold);border-radius:6px;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.16),0 4px 10px rgba(0,0,0,.3);
+  transition:transform .12s,filter .12s;
+}
+.tlacitko.druhe{background-color:#8a5a2c}
+.tlacitko img{width:20px;height:20px;flex:none}
+.tlacitko:hover{color:var(--gold-light);filter:brightness(1.1);transform:translateY(-1px)}
+.tlacitko:active{transform:translateY(1px)}
+.tlacitko[disabled]{cursor:wait;filter:saturate(.6) brightness(.9);transform:none}
+
+/* kapitoly knihy */
+.kapitoly{list-style:none;margin:0;padding:0}
+.kapitola{display:grid;grid-template-columns:44px 1fr;gap:13px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}
+.kapitola:last-child{border-bottom:0}
+.cip{
+  display:flex;align-items:center;justify-content:center;width:44px;height:30px;
+  background:var(--c) var(--kuze);background-blend-mode:multiply;border-radius:0 15px 15px 0;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -1px 3px rgba(0,0,0,.3),0 2px 3px rgba(0,0,0,.3);
+}
+.cip img{width:18px;height:18px}
+.kapitola b{display:block;font-size:17px;line-height:1.2;color:var(--head)}
+.kapitola .kp{display:block;font-style:italic;font-size:15px;line-height:1.3;color:var(--ink-soft)}
+
+/* poznámka s voskovou pečetí jako ve hře */
+.poznamka{
+  position:relative;margin:28px auto 4px;max-width:440px;padding:26px 24px 14px;
+  background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0) 45%),var(--note);
+  box-shadow:0 0 0 1px rgba(90,70,40,.16),0 4px 10px rgba(0,0,0,.2);
+  transform:rotate(-.5deg);
+}
+.poznamka::before{content:"";position:absolute;top:-14px;left:50%;width:36px;height:36px;margin-left:-18px;background:url("img/spendlik.webp") center/contain no-repeat}
+.poznamka .sekce-stitek{margin:0 0 4px;padding:0;border:0;font-size:12.5px}
+.poznamka p{font-style:italic;font-size:16px;line-height:1.45}
+
+/* ukázky z knihy přímo na břidlici (jako obrázky na CurseForge a na FB) */
+.ukazky{margin:104px 0 0;text-align:center}
+.nadpis-venku{margin:0;font-weight:700;font-size:38px;line-height:1.15;letter-spacing:.03em;color:var(--parch);text-shadow:0 2px 8px rgba(0,0,0,.5)}
+.podtitul-venku{margin:6px 0 0;font-style:italic;font-size:18px;color:rgba(236,222,190,.75)}
+.galerie{display:grid;grid-template-columns:repeat(3,1fr);gap:36px 30px;text-align:center}
+.galerie figure{margin:0}
+.galerie a{
+  display:block;border-radius:3px;overflow:hidden;cursor:zoom-in;
+  box-shadow:0 0 0 1px rgba(0,0,0,.35),0 10px 24px rgba(0,0,0,.45);
+  transition:transform .15s,box-shadow .15s;
+}
+.galerie a:hover{transform:translateY(-3px);box-shadow:0 0 0 1px rgba(0,0,0,.4),0 14px 30px rgba(0,0,0,.5)}
+.galerie img{display:block;width:100%;height:auto}
+.galerie figcaption{margin-top:12px;line-height:1.35}
+.galerie figcaption b{display:block;font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:#c9a866}
+.galerie figcaption span{display:block;margin-top:2px;font-style:italic;font-size:15.5px;color:rgba(236,222,190,.8)}
+
+/* druhá kniha pod ukázkami a samostatný list */
+.kniha-druha{margin-top:88px}
+.kniha-druha .dvoustrana{min-height:0}
+.kniha-list{max-width:640px;margin:72px auto 0}
+.podpora .strana{text-align:center}
+.podpora .qr{display:block;width:170px;height:170px;margin:18px auto 0;padding:8px;background:#fff;border-radius:4px;box-shadow:0 0 0 1px var(--line)}
+
+/* kroky s pečetěmi */
+.kroky{list-style:none;margin:0;padding:0;counter-reset:k}
+.kroky li{position:relative;padding:3px 0 14px 50px}
+.kroky li::before{
+  counter-increment:k;content:counter(k);
+  position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:17px;color:var(--gold-light);text-shadow:0 1px 1px rgba(0,0,0,.6);
+  background:radial-gradient(circle at 35% 30%,#c0392b,#8f1c17 55%,#5e110d);
+  box-shadow:0 0 0 2px rgba(143,28,23,.35),0 2px 4px rgba(0,0,0,.35);
+}
+.rady{margin:0;padding:0 0 0 1.1em}
+.rady li{margin:0 0 6px}
+.rady li::marker{color:var(--red-2)}
+
+/* prohlížeč obrázků */
+.prohlizec{padding:0;border:0;background:transparent;max-width:100vw;max-height:100vh;width:100vw;height:100vh;overflow:hidden}
+.prohlizec::backdrop{background:rgba(14,16,19,.9)}
+.prohlizec[open]{display:flex;flex-direction:column;align-items:center;justify-content:center}
+.prohlizec img{display:block;max-width:92vw;max-height:84vh;width:auto;height:auto;border-radius:3px;box-shadow:0 20px 60px rgba(0,0,0,.7)}
+.prohlizec p{margin:14px 0 0;padding:0 60px;text-align:center;font-style:italic;color:#e9dcc0;font-size:17px}
+.prohlizec button{
+  position:absolute;cursor:pointer;border:0;padding:0;
+  width:46px;height:46px;border-radius:50%;
+  font:700 24px/46px "Kronika Serif",Georgia,serif;color:var(--gold-light);
+  background:radial-gradient(circle at 35% 30%,#b23a2a,#7d1913 60%,#4d0f0b);
+  box-shadow:0 0 0 2px var(--gold),0 4px 10px rgba(0,0,0,.5);
+}
+.prohlizec button:hover{filter:brightness(1.15)}
+.prohlizec .zavrit{top:18px;right:18px}
+.prohlizec .zpet{left:18px;top:50%;margin-top:-23px}
+.prohlizec .dal{right:18px;top:50%;margin-top:-23px}
+
+/* ---------- formulář knihy vzkazů ---------- */
+fieldset{border:0;margin:0;padding:0;min-width:0}
+.popisek{
+  display:block;padding:0;margin:0 0 7px;
+  font-size:13.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--red);
+}
+.nepovinne{font-weight:400;font-style:italic;letter-spacing:.02em;text-transform:none;color:var(--ink-soft);font-size:14.5px}
+.druhy{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.druh{position:relative;cursor:pointer;display:block}
+.druh input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.zalozka-druh{
+  display:block;height:100%;padding:9px 6px 8px;text-align:center;
+  border:1px solid rgba(61,36,20,.3);border-radius:4px 4px 8px 8px;
+  background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(0,0,0,.03)),rgba(226,206,160,.65);
+  box-shadow:0 2px 0 rgba(61,36,20,.16);
+  transition:background .15s,color .15s,transform .15s,box-shadow .15s;
+}
+.druh .nazev{display:block;font-weight:700;font-size:18px;line-height:1.15;color:var(--head)}
+.druh .co{display:block;font-style:italic;font-size:13.5px;line-height:1.25;color:var(--ink-soft);margin-top:2px}
+.druh:hover .zalozka-druh{transform:translateY(-1px)}
+.druh input:checked + .zalozka-druh{
+  background:#9b3424 var(--kuze);background-blend-mode:multiply;border-color:#4d0f0b;
+  box-shadow:inset 0 0 0 1px rgba(201,160,78,.7),0 3px 8px rgba(0,0,0,.3);
+}
+.druh input:checked + .zalozka-druh .nazev{color:var(--gold-light);text-shadow:0 1px 1px rgba(0,0,0,.5)}
+.druh input:checked + .zalozka-druh .co{color:rgba(250,225,170,.85)}
+.druh input:focus-visible + .zalozka-druh{outline:2px solid var(--red);outline-offset:3px}
+
+.pole{margin-top:18px}
+.dvojice{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:end}
+.dvojice .pole{min-width:0}
+label.popisek{cursor:pointer}
+input[type=text],input[type=email],textarea{
+  width:100%;font:inherit;font-size:17px;color:var(--ink);
+  background:rgba(255,252,240,.5);
+  border:1px solid rgba(61,36,20,.3);border-radius:3px;padding:8px 11px;
+  box-shadow:inset 0 1px 3px rgba(61,36,20,.12);
+  transition:border-color .15s,background .15s,box-shadow .15s;
+}
+textarea{min-height:180px;resize:vertical;line-height:1.45}
+::placeholder{color:rgba(122,90,58,.7);font-style:italic}
+input:focus,textarea:focus{outline:none;background:rgba(255,252,240,.8);border-color:var(--ink-soft);box-shadow:inset 0 1px 3px rgba(61,36,20,.12),0 0 0 3px rgba(120,26,18,.16)}
+.rada{margin:6px 2px 0;font-size:15px;line-height:1.35;color:var(--ink-soft);font-style:italic}
+.odeslat-radek{margin:22px 0 0;text-align:center}
+.stav{min-height:1.5em;margin:12px 0 0;text-align:center;font-style:italic}
+.stav.chyba{color:var(--red)}
+.dekujeme{text-align:center;padding-top:40px}
+.dekujeme .nadpis{color:#3f5a26;margin-top:8px}
+.dekujeme p{margin:8px auto 0;max-width:24em;color:var(--ink-soft)}
+
+/* ---------- patička ---------- */
+.paticka{max-width:780px;margin:72px auto 0;text-align:center;font-size:14px;line-height:1.55;color:rgba(226,214,190,.66)}
+.paticka p{margin:0 0 6px}
+.paticka b{color:var(--frame-text);letter-spacing:.08em}
+
+/* ---------- menší obrazovky ---------- */
+@media (max-width:1240px){
+  .stranka{padding-left:28px}
+  .strana{padding:56px 52px 54px 64px}
+  .strana-p{padding:56px 70px 54px 52px}
+}
+@media (max-width:1099px){
+  .stranka{max-width:760px;padding:22px 12px 28px}
+  /* záložky nad knihou jako kožené štítky */
+  .zalozky{position:static;width:auto;flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin:0 0 40px}
+  .zalozky .mezera{display:none}
+  .zalozka,.zalozka[aria-current="page"]{
+    width:auto;height:40px;padding:0 15px 0 12px;gap:8px;font-size:15px;border-radius:20px;
+    background:var(--c) var(--kuze)!important;background-blend-mode:multiply;filter:none;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -2px 4px rgba(0,0,0,.28),0 3px 7px rgba(0,0,0,.45);
+  }
+  .zalozka::after{content:"";position:absolute;inset:4px;border:1px dashed rgba(255,238,205,.3);border-radius:16px;pointer-events:none}
+  .zalozka:hover{filter:brightness(1.15)}
+  .zalozka[aria-current="page"]{filter:brightness(1.12);box-shadow:inset 0 0 0 2px var(--gold),inset 0 -2px 4px rgba(0,0,0,.28),0 3px 7px rgba(0,0,0,.45)}
+  /* jedna stránka bez hřbetu, vazba o čtvrtinu užší */
+  .kniha::before{border-width:48px 45px 54px 45px;border-image-source:url("img/vazba-list.webp")}
+  .kniha-hlavni::after,.stuha{display:none}
+  .dvoustrana{grid-template-columns:1fr;min-height:0}
+  .strana,.strana-p,.kniha-list .strana{padding:46px 40px 8px 46px}
+  .strana-p{padding-top:18px;padding-bottom:50px}
+  .kniha-list .strana{padding-bottom:50px}
+  .stitek{width:252px;height:51px;top:-15px}
+  .stitek span{font-size:18px}
+  .ramec-text{left:42px;top:1px;font-size:12.5px;max-width:calc(50% - 172px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .jazyk{top:auto;bottom:3px;right:auto;left:50%;transform:translateX(-50%);font-size:13px}
+  .kniha-druha{margin-top:48px}
+  .ukazky{margin-top:60px}
+  .galerie{grid-template-columns:1fr 1fr;gap:26px 16px}
+  .nadpis-velky{font-size:40px}
+  .nadpis-venku{font-size:32px}
+}
+@media (max-width:560px){
+  body{font-size:17px}
+  .ramec-text{display:none}
+  .strana,.strana-p,.kniha-list .strana{padding-left:40px;padding-right:34px}
+  .galerie{grid-template-columns:1fr}
+  .druh .nazev{font-size:16.5px}
+  .druh .co{font-size:12.5px}
+  .dvojice{grid-template-columns:1fr;gap:0}
+  .rukou{font-size:31px}
+  .prohlizec .zpet,.prohlizec .dal{top:auto;bottom:18px;margin-top:0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* ---------- záložky: barvy kapitol z Book.lua (vygenerováno build.py) ---------- */
+.z-hub{--c:#704366;background-image:url("img/zalozky/hub.webp")}
+.z-hub[aria-current="page"]{background-image:url("img/zalozky/hub-on.webp")}
+.z-contents{--c:#436b4e;background-image:url("img/zalozky/contents.webp")}
+.z-contents[aria-current="page"]{background-image:url("img/zalozky/contents-on.webp")}
+.z-story{--c:#a13828;background-image:url("img/zalozky/story.webp")}
+.z-story[aria-current="page"]{background-image:url("img/zalozky/story-on.webp")}
+.z-fame{--c:#2b6b70;background-image:url("img/zalozky/fame.webp")}
+.z-fame[aria-current="page"]{background-image:url("img/zalozky/fame-on.webp")}
+.z-crafts{--c:#8e5b2e;background-image:url("img/zalozky/crafts.webp")}
+.z-crafts[aria-current="page"]{background-image:url("img/zalozky/crafts-on.webp")}
+.z-collections{--c:#667636;background-image:url("img/zalozky/collections.webp")}
+.z-collections[aria-current="page"]{background-image:url("img/zalozky/collections-on.webp")}
+.z-mates{--c:#9b4860;background-image:url("img/zalozky/mates.webp")}
+.z-mates[aria-current="page"]{background-image:url("img/zalozky/mates-on.webp")}
+.z-pass{--c:#b18128;background-image:url("img/zalozky/pass.webp")}
+.z-pass[aria-current="page"]{background-image:url("img/zalozky/pass-on.webp")}
+.z-badges{--c:#3b5e83;background-image:url("img/zalozky/badges.webp")}
+.z-badges[aria-current="page"]{background-image:url("img/zalozky/badges-on.webp")}
+.z-stats{--c:#635e56;background-image:url("img/zalozky/stats.webp")}
+.z-stats[aria-current="page"]{background-image:url("img/zalozky/stats-on.webp")}

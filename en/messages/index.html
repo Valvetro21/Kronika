@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Message Book – Kronika</title>
+<meta name="description" content="Bug reports, ideas and messages for the author of the Kronika addon for WoW Forever.">
+<meta name="theme-color" content="#383d44">
+<link rel="canonical" href="https://kronikabook.eu/en/messages/">
+<link rel="alternate" hreflang="cs" href="https://kronikabook.eu/vzkazy/">
+<link rel="alternate" hreflang="en" href="https://kronikabook.eu/en/messages/">
+<link rel="alternate" hreflang="x-default" href="https://kronikabook.eu/vzkazy/">
+<meta property="og:url" content="https://kronikabook.eu/en/messages/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kronika">
+<meta property="og:title" content="Message Book – Kronika">
+<meta property="og:description" content="Bug reports, ideas and messages for the author of the Kronika addon for WoW Forever.">
+<meta property="og:image" content="https://kronikabook.eu/assets/og-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A red wax seal with a book, the title Kronika and a page from the book">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/KronikaSerif-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../../assets/kronika.css?v=d4b2ec72">
+</head>
+<body class="s-vzkazy">
+<a class="preskocit" href="#obsah">Skip to content</a>
+<div class="stranka">
+  <nav class="zalozky" aria-label="Book tabs">
+    <a class="zalozka z-hub" href="../"><img src="../../assets/img/ikony/home.webp" width="17" height="17" alt="">Home</a>
+    <a class="zalozka z-story" href="./" aria-current="page"><img src="../../assets/img/ikony/quill.webp" width="17" height="17" alt="">Message Book</a>
+    <span class="mezera" aria-hidden="true"></span>
+    <a class="zalozka z-pass" href="https://www.curseforge.com/wow/addons/kronika" rel="noopener"><img src="../../assets/img/ikony/hasbook.webp" width="17" height="17" alt="">Download</a>
+    <a class="zalozka z-badges" href="https://discord.gg/kEUTac6N9U" rel="noopener"><img src="../../assets/img/ikony/people.webp" width="17" height="17" alt="">Discord</a>
+  </nav>
+  <main id="obsah">
+    <div class="kniha kniha-hlavni">
+      <div class="stitek" aria-hidden="true"><span>KRONIKA</span></div>
+      <p class="ramec-text">Kronika · an addon for WoW Forever</p>
+      <p class="jazyk"><a href="../../vzkazy/" hreflang="cs" lang="cs" data-jazyk="cs">CZ</a><span class="tecka" aria-hidden="true">·</span><a href="./" hreflang="en" lang="en" data-jazyk="en" aria-current="true">EN</a></p>
+      <div class="dvoustrana">
+        <section class="strana strana-l">
+<h1 class="nadpis-velky">Message Book</h1>
+<p class="podtitul">bugs, ideas and messages for the author</p>
+<span class="ozdoba" aria-hidden="true"></span>
+<p>Found a bug in Kronika, thought of an improvement, or just want to say something? Write it here – it goes straight to the author.</p>
+<h2 class="sekce-stitek">How to write a good bug report</h2>
+<ul class="rady">
+  <li>Say what happened and while doing what – what Kronika recorded or showed wrong.</li>
+  <li>Add your Kronika version and your character: race, class and level.</li>
+  <li>If the game showed an error message, paste it in full.</li>
+  <li>Send pictures or screenshots on <a href="https://discord.gg/kEUTac6N9U" rel="noopener">Discord</a> – the form can't take attachments.</li>
+</ul>
+<div class="poznamka"><p class="sekce-stitek">Privacy</p><p>Your message is delivered to the author by e-mail through the Web3Forms service. The e-mail field is optional and is used only to reply; it isn&#x27;t shown anywhere. This site uses no cookies and no analytics; the GitHub Pages hosting keeps only ordinary technical access logs.</p></div>
+        </section>
+        <section class="strana strana-p">
+<form id="formular" action="https://api.web3forms.com/submit" method="POST" novalidate>
+  <input type="hidden" name="access_key" value="3cbfe32f-8bb7-4cc2-bedb-4ec84eb96f32">
+  <input type="hidden" name="subject" value="Kronika – nový vzkaz">
+  <input type="hidden" name="from_name" value="Kronika – Kniha vzkazů">
+  <input type="checkbox" name="botcheck" class="skryte" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+  <fieldset>
+    <legend class="popisek">What would you like to send?</legend>
+    <div class="druhy">
+      <label class="druh"><input type="radio" name="Druh" value="Chyba" checked><span class="zalozka-druh"><span class="nazev">Bug</span><span class="co">not working</span></span></label>
+      <label class="druh"><input type="radio" name="Druh" value="Nápad"><span class="zalozka-druh"><span class="nazev">Idea</span><span class="co">improvement</span></span></label>
+      <label class="druh"><input type="radio" name="Druh" value="Vzkaz"><span class="zalozka-druh"><span class="nazev">Message</span><span class="co">anything else</span></span></label>
+    </div>
+  </fieldset>
+
+  <div class="dvojice" id="proChybu">
+    <div class="pole">
+      <label class="popisek" for="verze">Kronika version <span class="nepovinne">(optional)</span></label>
+      <input type="text" id="verze" name="Verze Kroniky" placeholder="e.g. 2.8.2" maxlength="20" autocomplete="off">
+    </div>
+    <div class="pole">
+      <label class="popisek" for="postava">Character <span class="nepovinne">(optional)</span></label>
+      <input type="text" id="postava" name="Postava" placeholder="race, class, level" maxlength="60" autocomplete="off">
+    </div>
+  </div>
+
+  <div class="pole">
+    <label class="popisek" for="zprava">Message</label>
+    <textarea id="zprava" name="Zpráva" required maxlength="5000"></textarea>
+    <p class="rada" id="rada"></p>
+  </div>
+
+  <div class="dvojice">
+    <div class="pole">
+      <label class="popisek" for="prezdivka">Nickname <span class="nepovinne">(optional)</span></label>
+      <input type="text" id="prezdivka" name="Přezdívka" maxlength="40" autocomplete="nickname">
+    </div>
+    <div class="pole">
+      <label class="popisek" for="email">E-mail <span class="nepovinne">(optional)</span></label>
+      <input type="email" id="email" name="email" maxlength="120" autocomplete="email" placeholder="only if you want a reply">
+    </div>
+  </div>
+  <p class="rada">Your e-mail is used only to reply and isn&#x27;t shown anywhere.</p>
+
+  <p class="odeslat-radek"><button type="submit" class="tlacitko" id="odeslat">Send</button></p>
+  <p class="stav" id="stav" role="status" aria-live="polite"></p>
+</form>
+
+<div class="dekujeme" id="dekujeme" hidden>
+  <img class="pecet" src="../../assets/img/pecet.webp" width="96" height="96" alt="">
+  <h2 class="nadpis">Thank you!</h2>
+  <p id="dekujemeText"></p>
+  <p class="tlacitka"><button type="button" class="tlacitko druhe" id="dalsi">Write another</button></p>
+</div>
+<script type="application/json" id="texty-formulare">{"odeslat": "Send", "odesilam": "Sending…", "chybiZprava": "Please write a message first.", "spatnyEmail": "That e-mail doesn't look right – fix it or leave it empty.", "nepovedlo": "Sending failed{m}. Please try again.", "bezSite": "Sending failed – check your connection and try again.", "druhy": {"Chyba": {"ph": "What happened, and while doing what? What did Kronika record or show wrong?", "rada": "If the game showed an error message, feel free to paste it in full.", "diky": "Your bug report is on its way. Thanks for helping make Kronika better."}, "Nápad": {"ph": "What should Kronika add or do differently?", "rada": "The more specific, the better – even a small idea counts.", "diky": "Your idea is on its way. Thanks – the author will be glad to read it."}, "Vzkaz": {"ph": "Anything you'd like to tell the author…", "rada": "", "diky": "Your message is on its way and the author will read it."}}}</script>
+        </section>
+      </div>
+      <span class="stuha" aria-hidden="true"></span>
+    </div>
+
+  </main>
+  <footer class="paticka">
+    <p><b>Kronika · by Valvetro</b></p>
+    <p>Unofficial fan addon. World of Warcraft and Blizzard Entertainment are trademarks or registered trademarks of Blizzard Entertainment, Inc. in the U.S. and/or other countries.</p>
+    <p>This site uses no cookies and no analytics.</p>
+  </footer>
+</div>
+<script src="../../assets/kronika.js?v=d4b2ec72" defer></script>
+<script src="../../assets/vzkazy.js?v=d4b2ec72" defer></script>
+</body>
+</html>
