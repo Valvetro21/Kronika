@@ -193,8 +193,18 @@ code{font-family:inherit;font-weight:700;background:rgba(61,36,20,.08);padding:0
 .kniha-druha{margin-top:88px}
 .kniha-druha .dvoustrana{min-height:0}
 .kniha-list{max-width:640px;margin:72px auto 0}
-.podpora .strana{text-align:center}
-.podpora .qr{display:block;width:170px;height:170px;margin:18px auto 0;padding:8px;background:#fff;border-radius:4px;box-shadow:0 0 0 1px var(--line)}
+/* samostatný list: obsah nad vazbou (bez toho ho kožená vazba ::before překryje) */
+.kniha-list>.strana{position:relative;z-index:1}
+/* podpora: dvoustrana dole na úvodu – vlevo text, vpravo QR kódy plateb */
+.podpora .strana-p{display:flex;align-items:center;justify-content:center}
+.qr-dvojice{display:grid;grid-template-columns:1fr 1fr;gap:26px;width:100%}
+.qr-karta{display:flex;flex-direction:column;align-items:center;margin:0;text-align:center}
+.qr-karta figcaption{margin-bottom:12px}
+.qr-karta b{display:block;font-size:13.5px;letter-spacing:.09em;text-transform:uppercase;line-height:1.3;color:var(--red)}
+.qr-karta .kp{display:block;font-style:italic;font-size:15px;line-height:1.3;color:var(--ink-soft)}
+.qr-karta img{display:block;box-sizing:border-box;width:100%;max-width:180px;height:auto;aspect-ratio:1;margin-top:auto;padding:4px;background:#fff;border-radius:4px;box-shadow:0 0 0 1px rgba(61,36,20,.25),0 3px 8px rgba(0,0,0,.18)}
+.rukou.podpis{margin:10px 14px 0 0;text-align:right;font-size:31px}
+.paticka a{color:var(--frame-text)}
 
 /* kroky s pečetěmi */
 .kroky{list-style:none;margin:0;padding:0;counter-reset:k}
@@ -321,6 +331,7 @@ input:focus,textarea:focus{outline:none;background:rgba(255,252,240,.8);border-c
   .nadpis-venku{font-size:32px}
 }
 @media (max-width:560px){
+  .qr-dvojice{grid-template-columns:1fr;gap:30px}
   body{font-size:17px}
   .ramec-text{display:none}
   .strana,.strana-p,.kniha-list .strana{padding-left:40px;padding-right:34px}
