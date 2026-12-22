@@ -1,7 +1,87 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://kronikabook.eu/</loc></url>
-  <url><loc>https://kronikabook.eu/en/</loc></url>
-  <url><loc>https://kronikabook.eu/vzkazy/</loc></url>
-  <url><loc>https://kronikabook.eu/en/messages/</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://kronikabook.eu/</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://kronikabook.eu/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kronikabook.eu/en/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kronikabook.eu/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kronikabook.eu/fr/"/>
+  </url>
+  <url>
+    <loc>https://kronikabook.eu/en/</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://kronikabook.eu/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kronikabook.eu/en/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kronikabook.eu/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kronikabook.eu/fr/"/>
+  </url>
+  <url>
+    <loc>https://kronikabook.eu/de/</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://kronikabook.eu/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kronikabook.eu/en/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kronikabook.eu/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kronikabook.eu/fr/"/>
+  </url>
+  <url>
+    <loc>https://kronikabook.eu/fr/</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://kronikabook.eu/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kronikabook.eu/en/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kronikabook.eu/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kronikabook.eu/fr/"/>
+  </url>
+  <url>
+    <loc>https://kronikabook.eu/vzkazy/</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://kronikabook.eu/vzkazy/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kronikabook.eu/en/messages/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kronikabook.eu/de/nachrichten/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kronikabook.eu/fr/messages/"/>
+  </url>
+  <url>
+    <loc>https://kronikabook.eu/en/messages/</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://kronikabook.eu/vzkazy/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kronikabook.eu/en/messages/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kronikabook.eu/de/nachrichten/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kronikabook.eu/fr/messages/"/>
+  </url>
+  <url>
+    <loc>https://kronikabook.eu/de/nachrichten/</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://kronikabook.eu/vzkazy/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kronikabook.eu/en/messages/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kronikabook.eu/de/nachrichten/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kronikabook.eu/fr/messages/"/>
+  </url>
+  <url>
+    <loc>https://kronikabook.eu/fr/messages/</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://kronikabook.eu/vzkazy/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kronikabook.eu/en/messages/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kronikabook.eu/de/nachrichten/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kronikabook.eu/fr/messages/"/>
+  </url>
+  <url>
+    <loc>https://kronikabook.eu/kniha-do-pdf/</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://kronikabook.eu/kniha-do-pdf/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kronikabook.eu/en/book-to-pdf/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kronikabook.eu/de/buch-als-pdf/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kronikabook.eu/fr/livre-en-pdf/"/>
+  </url>
+  <url>
+    <loc>https://kronikabook.eu/en/book-to-pdf/</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://kronikabook.eu/kniha-do-pdf/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kronikabook.eu/en/book-to-pdf/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kronikabook.eu/de/buch-als-pdf/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kronikabook.eu/fr/livre-en-pdf/"/>
+  </url>
+  <url>
+    <loc>https://kronikabook.eu/de/buch-als-pdf/</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://kronikabook.eu/kniha-do-pdf/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kronikabook.eu/en/book-to-pdf/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kronikabook.eu/de/buch-als-pdf/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kronikabook.eu/fr/livre-en-pdf/"/>
+  </url>
+  <url>
+    <loc>https://kronikabook.eu/fr/livre-en-pdf/</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://kronikabook.eu/kniha-do-pdf/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kronikabook.eu/en/book-to-pdf/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kronikabook.eu/de/buch-als-pdf/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kronikabook.eu/fr/livre-en-pdf/"/>
+  </url>
 </urlset>

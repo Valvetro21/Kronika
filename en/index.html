@@ -5,17 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>if(location.protocol==='http:'&&/(^|\.)kronikabook\.eu$/.test(location.hostname))location.replace('https://'+location.host+location.pathname+location.search+location.hash);</script>
 <title>Kronika – a book your character writes as you play · WoW Forever</title>
-<meta name="description" content="Kronika is an addon for WoW Forever: a book your character writes as you play. The story of your day, a bestiary, maps of the lands, a beer passport, companions and badges. In English, Czech and Slovak.">
+<meta name="description" content="Kronika is an addon for WoW Forever: a book your character writes as you play. It writes in English, Czech, Slovak, German and French.">
 <meta name="theme-color" content="#383d44">
 <link rel="canonical" href="https://kronikabook.eu/en/">
 <link rel="alternate" hreflang="cs" href="https://kronikabook.eu/">
 <link rel="alternate" hreflang="en" href="https://kronikabook.eu/en/">
+<link rel="alternate" hreflang="de" href="https://kronikabook.eu/de/">
+<link rel="alternate" hreflang="fr" href="https://kronikabook.eu/fr/">
 <link rel="alternate" hreflang="x-default" href="https://kronikabook.eu/">
+<meta property="og:locale:alternate" content="cs_CZ">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="fr_FR">
 <meta property="og:url" content="https://kronikabook.eu/en/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Kronika">
 <meta property="og:title" content="Kronika – a book your character writes as you play">
-<meta property="og:description" content="Kronika is an addon for WoW Forever: a book your character writes as you play. The story of your day, a bestiary, maps of the lands, a beer passport, companions and badges. In English, Czech and Slovak.">
+<meta property="og:description" content="Kronika is an addon for WoW Forever: a book your character writes as you play. It writes in English, Czech, Slovak, German and French.">
 <meta property="og:image" content="https://kronikabook.eu/assets/og-en.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -26,7 +31,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="preload" href="../assets/fonts/KronikaSerif-Regular.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="../assets/kronika.css?v=96dc1415">
+<link rel="stylesheet" href="../assets/kronika.css?v=1e63a976">
 </head>
 <body class="s-uvod">
 <a class="preskocit" href="#obsah">Skip to content</a>
@@ -37,12 +42,14 @@
     <span class="mezera" aria-hidden="true"></span>
     <a class="zalozka z-pass" href="https://www.curseforge.com/wow/addons/kronika" target="_blank" rel="noopener"><img src="../assets/img/ikony/hasbook.webp" width="17" height="17" alt="">Download</a>
     <a class="zalozka z-badges" href="https://discord.gg/kEUTac6N9U" target="_blank" rel="noopener"><img src="../assets/img/ikony/people.webp" width="17" height="17" alt="">Discord</a>
+    <span class="mezera mala" aria-hidden="true"></span>
+    <a class="zalozka z-pdf velka" href="book-to-pdf/"><img src="../assets/img/ikony/pdf.webp" width="17" height="17" alt="">Book to PDF</a>
   </nav>
   <main id="obsah">
     <div class="kniha kniha-hlavni">
       <div class="stitek" aria-hidden="true"><span>KRONIKA</span></div>
       <p class="ramec-text">Kronika · an addon for WoW Forever</p>
-      <p class="jazyk"><a href="../?lang=cs" hreflang="cs" lang="cs" data-jazyk="cs">CZ</a><span class="tecka" aria-hidden="true">·</span><a href="./" hreflang="en" lang="en" data-jazyk="en" aria-current="true">EN</a></p>
+      <p class="jazyk"><a href="../?lang=cs" hreflang="cs" lang="cs" data-jazyk="cs">CZ</a><span class="tecka" aria-hidden="true">·</span><a href="./" hreflang="en" lang="en" data-jazyk="en" aria-current="true">EN</a><span class="tecka" aria-hidden="true">·</span><a href="../de/" hreflang="de" lang="de" data-jazyk="de">DE</a><span class="tecka" aria-hidden="true">·</span><a href="../fr/" hreflang="fr" lang="fr" data-jazyk="fr">FR</a></p>
       <div class="dvoustrana">
         <section class="strana strana-l">
 <img class="pecet" src="../assets/img/pecet.webp" width="128" height="128" alt="">
@@ -50,7 +57,7 @@
 <p class="podtitul">The story that writes itself</p>
 <span class="ozdoba" aria-hidden="true"></span>
 <p>Every day of play becomes a chapter. Kronika writes down where you went, who you fought, how you died, and where and with whom you went for a drink afterwards. No dry log: your character tells it in their own voice, with a bit of humor. You don&#x27;t have to write a thing.</p>
-<p>It writes in English, Czech and Slovak.</p>
+<p>It writes in English, Czech, Slovak, German and French.</p>
 <p class="tlacitka">
   <a class="tlacitko" href="https://www.curseforge.com/wow/addons/kronika" target="_blank" rel="noopener"><img src="../assets/img/ikony/hasbook.webp" width="20" height="20" alt="">Download on CurseForge</a>
   <a class="tlacitko druhe" href="https://discord.gg/kEUTac6N9U" target="_blank" rel="noopener"><img src="../assets/img/ikony/people.webp" width="20" height="20" alt="">Discord</a>
@@ -64,11 +71,11 @@
   <li class="kapitola"><span class="cip" style="--c:#704366"><img src="../assets/img/ikony/home.webp" width="18" height="18" alt=""></span><div><b>Home</b><span class="kp">what happened today and what&#x27;s new in the book</span></div></li>
   <li class="kapitola"><span class="cip" style="--c:#436b4e"><img src="../assets/img/ikony/list.webp" width="18" height="18" alt=""></span><div><b>Contents</b><span class="kp">all your days in one place, favorites starred, with your own notes</span></div></li>
   <li class="kapitola"><span class="cip" style="--c:#a13828"><img src="../assets/img/ikony/quill.webp" width="18" height="18" alt=""></span><div><b>Story</b><span class="kp">every day as a page from a book, with drawings, an evening entry and a summary of the month</span></div></li>
-  <li class="kapitola"><span class="cip" style="--c:#2b6b70"><img src="../assets/img/ikony/seal.webp" width="18" height="18" alt=""></span><div><b>Reputation</b><span class="kp">every faction with its own seal</span></div></li>
+  <li class="kapitola"><span class="cip" style="--c:#2b6b70"><img src="../assets/img/ikony/seal.webp" width="18" height="18" alt=""></span><div><b>Reputation</b><span class="kp">every faction with its own seal and drawing</span></div></li>
   <li class="kapitola"><span class="cip" style="--c:#8e5b2e"><img src="../assets/img/ikony/hammer.webp" width="18" height="18" alt=""></span><div><b>Professions</b><span class="kp">your progress, recipes, things you made and an illustrated atlas of materials</span></div></li>
   <li class="kapitola"><span class="cip" style="--c:#667636"><img src="../assets/img/ikony/chest.webp" width="18" height="18" alt=""></span><div><b>Collections</b><span class="kp">a bestiary with drawings, dungeons and raids, a treasury and a travelogue with drawn maps of the lands that fill in as you explore</span></div></li>
   <li class="kapitola"><span class="cip" style="--c:#9b4860"><img src="../assets/img/ikony/people.webp" width="18" height="18" alt=""></span><div><b>Companions</b><span class="kp">travelers and old friends, and what you went through together</span></div></li>
-  <li class="kapitola"><span class="cip" style="--c:#b18128"><img src="../assets/img/ikony/mug.webp" width="18" height="18" alt=""></span><div><b>Beer Passport</b><span class="kp">inn stamps, a drinks menu and your ratings</span></div></li>
+  <li class="kapitola"><span class="cip" style="--c:#b18128"><img src="../assets/img/ikony/mug.webp" width="18" height="18" alt=""></span><div><b>Beer Passport</b><span class="kp">stamps from taverns, inns and vendors, loyalty cards with a tale for every stamp, a drinks menu and your reviews</span></div></li>
   <li class="kapitola"><span class="cip" style="--c:#3b5e83"><img src="../assets/img/ikony/medal.webp" width="18" height="18" alt=""></span><div><b>Badges</b><span class="kp">badges for travels, fights, inns and everyday life, some of them secret</span></div></li>
   <li class="kapitola"><span class="cip" style="--c:#635e56"><img src="../assets/img/ikony/chart.webp" width="18" height="18" alt=""></span><div><b>Statistics</b><span class="kp">records, a graveyard and the numbers of your journey</span></div></li>
 </ul>
@@ -79,18 +86,24 @@
     </div>
 <section class="ukazky" aria-labelledby="galerie-nadpis">
   <h2 class="nadpis-venku" id="galerie-nadpis">A look inside</h2>
-  <p class="podtitul-venku">pages from the book, just as they look in the game</p>
+  <p class="podtitul-venku">a week in the life of a made-up character, written by the book itself</p>
   <span class="ozdoba" aria-hidden="true"></span>
   <div class="galerie">
-    <figure><a href="../assets/galerie/01-home.webp" data-popis="Home – today at a glance and what&#x27;s new"><img src="../assets/galerie/01-home-maly.webp" width="720" height="457" alt="Home – today at a glance and what&#x27;s new" loading="lazy" decoding="async"></a><figcaption><b>Home</b><span>today at a glance and what&#x27;s new</span></figcaption></figure>
-    <figure><a href="../assets/galerie/02-story.webp" data-popis="Story – your day, written like a page from a book"><img src="../assets/galerie/02-story-maly.webp" width="720" height="457" alt="Story – your day, written like a page from a book" loading="lazy" decoding="async"></a><figcaption><b>Story</b><span>your day, written like a page from a book</span></figcaption></figure>
-    <figure><a href="../assets/galerie/03-bestiary.webp" data-popis="Bestiary – the creatures you met, with drawings"><img src="../assets/galerie/03-bestiary-maly.webp" width="720" height="457" alt="Bestiary – the creatures you met, with drawings" loading="lazy" decoding="async"></a><figcaption><b>Bestiary</b><span>the creatures you met, with drawings</span></figcaption></figure>
-    <figure><a href="../assets/galerie/04-boss-card.webp" data-popis="Boss card – what you know about them and what they dropped"><img src="../assets/galerie/04-boss-card-maly.webp" width="720" height="457" alt="Boss card – what you know about them and what they dropped" loading="lazy" decoding="async"></a><figcaption><b>Boss card</b><span>what you know about them and what they dropped</span></figcaption></figure>
-    <figure><a href="../assets/galerie/05-map.webp" data-popis="Travelogue – a map that fills in as you explore"><img src="../assets/galerie/05-map-maly.webp" width="720" height="457" alt="Travelogue – a map that fills in as you explore" loading="lazy" decoding="async"></a><figcaption><b>Travelogue</b><span>a map that fills in as you explore</span></figcaption></figure>
-    <figure><a href="../assets/galerie/06-professions.webp" data-popis="Professions – progress, a materials atlas and lore"><img src="../assets/galerie/06-professions-maly.webp" width="720" height="457" alt="Professions – progress, a materials atlas and lore" loading="lazy" decoding="async"></a><figcaption><b>Professions</b><span>progress, a materials atlas and lore</span></figcaption></figure>
-    <figure><a href="../assets/galerie/07-badges.webp" data-popis="Badges – for travels, fights and everyday life, some of them secret"><img src="../assets/galerie/07-badges-maly.webp" width="720" height="457" alt="Badges – for travels, fights and everyday life, some of them secret" loading="lazy" decoding="async"></a><figcaption><b>Badges</b><span>for travels, fights and everyday life, some of them secret</span></figcaption></figure>
-    <figure><a href="../assets/galerie/08-beer-passport.webp" data-popis="Beer Passport – inn stamps and ratings"><img src="../assets/galerie/08-beer-passport-maly.webp" width="720" height="457" alt="Beer Passport – inn stamps and ratings" loading="lazy" decoding="async"></a><figcaption><b>Beer Passport</b><span>inn stamps and ratings</span></figcaption></figure>
-    <figure><a href="../assets/galerie/09-companions.webp" data-popis="Companions – the ones you roamed the world with"><img src="../assets/galerie/09-companions-maly.webp" width="720" height="457" alt="Companions – the ones you roamed the world with" loading="lazy" decoding="async"></a><figcaption><b>Companions</b><span>the ones you roamed the world with</span></figcaption></figure>
+    <figure><a href="../assets/galerie/en/01-uvod.webp" data-popis="Home – today at a glance and what&#x27;s new"><img src="../assets/galerie/en/01-uvod-maly.webp" width="720" height="455" alt="Home – today at a glance and what&#x27;s new" loading="lazy" decoding="async"></a><figcaption><b>Home</b><span>today at a glance and what&#x27;s new</span></figcaption></figure>
+    <figure><a href="../assets/galerie/en/02-pribeh.webp" data-popis="Story – your day, written like a page from a book"><img src="../assets/galerie/en/02-pribeh-maly.webp" width="720" height="455" alt="Story – your day, written like a page from a book" loading="lazy" decoding="async"></a><figcaption><b>Story</b><span>your day, written like a page from a book</span></figcaption></figure>
+    <figure><a href="../assets/galerie/en/03-vecer.webp" data-popis="Evening – evening entry, the day&#x27;s tally and your own note"><img src="../assets/galerie/en/03-vecer-maly.webp" width="720" height="455" alt="Evening – evening entry, the day&#x27;s tally and your own note" loading="lazy" decoding="async"></a><figcaption><b>Evening</b><span>evening entry, the day&#x27;s tally and your own note</span></figcaption></figure>
+    <figure><a href="../assets/galerie/en/04-mesic.webp" data-popis="The Month in Review – your adventures in words and numbers"><img src="../assets/galerie/en/04-mesic-maly.webp" width="720" height="455" alt="The Month in Review – your adventures in words and numbers" loading="lazy" decoding="async"></a><figcaption><b>The Month in Review</b><span>your adventures in words and numbers</span></figcaption></figure>
+    <figure><a href="../assets/galerie/en/05-cestopis.webp" data-popis="Travelogue – what goes on in each land and the tracks you left"><img src="../assets/galerie/en/05-cestopis-maly.webp" width="720" height="455" alt="Travelogue – what goes on in each land and the tracks you left" loading="lazy" decoding="async"></a><figcaption><b>Travelogue</b><span>what goes on in each land and the tracks you left</span></figcaption></figure>
+    <figure><a href="../assets/galerie/en/06-mapa.webp" data-popis="Map – a drawn map that fills in as you explore"><img src="../assets/galerie/en/06-mapa-maly.webp" width="720" height="455" alt="Map – a drawn map that fills in as you explore" loading="lazy" decoding="async"></a><figcaption><b>Map</b><span>a drawn map that fills in as you explore</span></figcaption></figure>
+    <figure><a href="../assets/galerie/en/07-bestiar.webp" data-popis="Bestiary – the creatures you met, with drawings"><img src="../assets/galerie/en/07-bestiar-maly.webp" width="720" height="455" alt="Bestiary – the creatures you met, with drawings" loading="lazy" decoding="async"></a><figcaption><b>Bestiary</b><span>the creatures you met, with drawings</span></figcaption></figure>
+    <figure><a href="../assets/galerie/en/08-dungeon.webp" data-popis="Dungeon – the bosses that fell and what they left behind"><img src="../assets/galerie/en/08-dungeon-maly.webp" width="720" height="455" alt="Dungeon – the bosses that fell and what they left behind" loading="lazy" decoding="async"></a><figcaption><b>Dungeon</b><span>the bosses that fell and what they left behind</span></figcaption></figure>
+    <figure><a href="../assets/galerie/en/09-remesla.webp" data-popis="Professions – apprentice to artisan, with notes on the craft"><img src="../assets/galerie/en/09-remesla-maly.webp" width="720" height="455" alt="Professions – apprentice to artisan, with notes on the craft" loading="lazy" decoding="async"></a><figcaption><b>Professions</b><span>apprentice to artisan, with notes on the craft</span></figcaption></figure>
+    <figure><a href="../assets/galerie/en/10-atlas-ryb.webp" data-popis="Fish Atlas – every fish you&#x27;ve landed, each with a drawing"><img src="../assets/galerie/en/10-atlas-ryb-maly.webp" width="720" height="455" alt="Fish Atlas – every fish you&#x27;ve landed, each with a drawing" loading="lazy" decoding="async"></a><figcaption><b>Fish Atlas</b><span>every fish you&#x27;ve landed, each with a drawing</span></figcaption></figure>
+    <figure><a href="../assets/galerie/en/11-povest.webp" data-popis="Reputation – every faction with its seal and its own drawing"><img src="../assets/galerie/en/11-povest-maly.webp" width="720" height="455" alt="Reputation – every faction with its seal and its own drawing" loading="lazy" decoding="async"></a><figcaption><b>Reputation</b><span>every faction with its seal and its own drawing</span></figcaption></figure>
+    <figure><a href="../assets/galerie/en/12-kumpani.webp" data-popis="Companions – the ones you roamed the world with"><img src="../assets/galerie/en/12-kumpani-maly.webp" width="720" height="455" alt="Companions – the ones you roamed the world with" loading="lazy" decoding="async"></a><figcaption><b>Companions</b><span>the ones you roamed the world with</span></figcaption></figure>
+    <figure><a href="../assets/galerie/en/13-pivni-pas.webp" data-popis="Beer Passport – a passport with your portrait and tavern stamps"><img src="../assets/galerie/en/13-pivni-pas-maly.webp" width="720" height="455" alt="Beer Passport – a passport with your portrait and tavern stamps" loading="lazy" decoding="async"></a><figcaption><b>Beer Passport</b><span>a passport with your portrait and tavern stamps</span></figcaption></figure>
+    <figure><a href="../assets/galerie/en/14-karticka.webp" data-popis="Loyalty Card – your review, and a tale with every stamp"><img src="../assets/galerie/en/14-karticka-maly.webp" width="720" height="455" alt="Loyalty Card – your review, and a tale with every stamp" loading="lazy" decoding="async"></a><figcaption><b>Loyalty Card</b><span>your review, and a tale with every stamp</span></figcaption></figure>
+    <figure><a href="../assets/galerie/en/15-odznaky.webp" data-popis="Badges – for travels, fights and everyday life, some secret"><img src="../assets/galerie/en/15-odznaky-maly.webp" width="720" height="455" alt="Badges – for travels, fights and everyday life, some secret" loading="lazy" decoding="async"></a><figcaption><b>Badges</b><span>for travels, fights and everyday life, some secret</span></figcaption></figure>
   </div>
 </section>
 <div class="kniha kniha-druha">
@@ -103,6 +116,9 @@
       <li>Open the book with <code>/kron</code>, by clicking the red wax seal (on screen or by the minimap), or with a key of your own in the game's key bindings (Kronika section).</li>
       <li>Play. The book writes itself – open it in the evening and read what you've been through.</li>
       </ol>
+      <h2 class="sekce-stitek">Book to PDF</h2>
+      <p>You can turn your character&#x27;s book into a PDF here, to save or print. It all happens in your browser and nothing is sent anywhere.</p>
+      <p class="tlacitka vlevo"><a class="tlacitko zelene" href="book-to-pdf/"><img src="../assets/img/ikony/pdf.webp" width="20" height="20" alt="">Open the converter</a></p>
     </section>
     <section class="strana strana-p">
       <h2 class="sekce-stitek">Message Book</h2>
@@ -123,6 +139,6 @@
     <p>This site uses no cookies and no analytics. · <a href="#podpora">Support</a></p>
   </footer>
 </div>
-<script src="../assets/kronika.js?v=96dc1415" defer></script>
+<script src="../assets/kronika.js?v=1e63a976" defer></script>
 </body>
 </html>

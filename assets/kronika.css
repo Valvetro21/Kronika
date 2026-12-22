@@ -4,7 +4,7 @@
 @font-face{font-family:"Kronika Serif";src:url("fonts/KronikaSerif-Regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"Kronika Serif";src:url("fonts/KronikaSerif-Bold.ttf") format("truetype");font-weight:700;font-style:normal;font-display:swap}
 @font-face{font-family:"Kronika Serif";src:url("fonts/KronikaSerif-Italic.ttf") format("truetype");font-weight:400;font-style:italic;font-display:swap}
-@font-face{font-family:"Ms Madi";src:url("fonts/MsMadi-Regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Oooh Baby";src:url("fonts/OoohBaby-Regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
 
 :root{
   --slate:#383d44;
@@ -18,7 +18,7 @@
   --frame-text:#dbb57a;   /* text na vazbě (0.86, 0.71, 0.48) */
   --parch:#ecdebe;
   --note:#f4edd6;
-  --hand:#1f2950;         /* modrý inkoust ručních poznámek */
+  --hand:#0d1233;         /* modrý inkoust ručních poznámek */
   --line:rgba(61,36,20,.16);
   --kuze:url("img/kuze.webp");
 }
@@ -95,6 +95,7 @@ code{font-family:inherit;font-weight:700;background:rgba(61,36,20,.08);padding:0
 /* záložky: ChapterTab obarvený barvou kapitoly; kořen pod okrajem listů, otevřená delší a se zlatým okrajem */
 .zalozky{position:absolute;z-index:2;top:154px;left:calc(100% - 230px);width:200px;display:flex;flex-direction:column;align-items:flex-start;gap:7px}
 .zalozky .mezera{height:24px}
+.zalozky .mezera.mala{height:7px}
 .zalozka{
   position:relative;display:flex;align-items:center;gap:7px;
   width:160px;height:36px;padding:0 10px 0 19px;
@@ -105,9 +106,13 @@ code{font-family:inherit;font-weight:700;background:rgba(61,36,20,.08);padding:0
   transition:filter .15s;
 }
 .zalozka img{width:17px;height:17px;flex:none;opacity:.8}
+/* větší zelené ouško: Kniha do PDF */
+.zalozka.velka{width:194px;height:46px;font-size:17px;gap:9px;padding-left:21px;color:#f3e2b0}
+.zalozka.velka img{width:22px;height:22px;opacity:.95}
 .zalozka:hover{color:#ebd49e;filter:brightness(1.19) drop-shadow(0 2px 3px rgba(0,0,0,.35))}
 .zalozka[aria-current="page"]{width:173px;color:#fce6a8}
 .zalozka[aria-current="page"] img{opacity:1}
+.zalozka.velka[aria-current="page"]{width:206px}
 
 /* ---------- písmo a drobné prvky stránek ---------- */
 .nadpis-velky{margin:2px 0 0;text-align:center;font-weight:700;font-size:46px;line-height:1.1;color:var(--head)}
@@ -125,7 +130,7 @@ code{font-family:inherit;font-weight:700;background:rgba(61,36,20,.08);padding:0
 .drobne{text-align:center;font-size:15px;font-style:italic;color:var(--ink-soft);margin:4px 0 0}
 .rukou{
   margin:24px 0 0;text-align:center;
-  font-family:"Ms Madi","Kronika Serif",cursive;font-size:35px;line-height:1.2;color:var(--hand);
+  font-family:"Oooh Baby","Kronika Serif",cursive;font-size:32px;line-height:1.3;color:var(--hand);
   transform:rotate(-2deg);
 }
 
@@ -143,6 +148,7 @@ code{font-family:inherit;font-weight:700;background:rgba(61,36,20,.08);padding:0
   transition:transform .12s,filter .12s;
 }
 .tlacitko.druhe{background-color:#8a5a2c}
+.tlacitko.zelene{background-color:#3a7a46}      /* Kniha do PDF: barva svého ouška */
 .tlacitko img{width:20px;height:20px;flex:none}
 .tlacitko:hover{color:var(--gold-light);filter:brightness(1.1);transform:translateY(-1px)}
 .tlacitko:active{transform:translateY(1px)}
@@ -195,6 +201,16 @@ code{font-family:inherit;font-weight:700;background:rgba(61,36,20,.08);padding:0
 .kniha-list{max-width:640px;margin:72px auto 0}
 /* samostatný list: obsah nad vazbou (bez toho ho kožená vazba ::before překryje) */
 .kniha-list>.strana{position:relative;z-index:1}
+/* převodník do PDF: širší list pod knihou; nadpis a úvod má stránka svůj, tlačítka jako jinde na webu */
+.kniha-prevodnik{max-width:940px;margin-top:88px;scroll-margin-top:20px}
+#prevodnik>h1,#prevodnik>.p-uvod{display:none}
+#prevodnik>section:first-of-type{border-top:0}
+#prevodnik .p-vyber:not(.p-druhe){background:#3a7a46 var(--kuze);background-blend-mode:multiply;border:2px solid var(--gold);color:var(--gold-light);font-weight:700;text-shadow:0 1px 1px rgba(0,0,0,.6)}
+/* 404: jazyky pod sebou */
+.chybi{text-align:center;padding:14px 0 6px}
+.chybi + .chybi{border-top:1px solid var(--line)}
+.chybi .nadpis-velky.mensi{font-size:24px;margin-bottom:8px}
+.chybi .tlacitka{margin:12px 0 8px}
 /* podpora: dvoustrana dole na úvodu – vlevo text, vpravo QR kódy plateb */
 .podpora .strana-p{display:flex;align-items:center;justify-content:center}
 .qr-dvojice{display:grid;grid-template-columns:1fr 1fr;gap:26px;width:100%}
@@ -311,6 +327,8 @@ input:focus,textarea:focus{outline:none;background:rgba(255,252,240,.8);border-c
     box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -2px 4px rgba(0,0,0,.28),0 3px 7px rgba(0,0,0,.45);
   }
   .zalozka::after{content:"";position:absolute;inset:4px;border:1px dashed rgba(255,238,205,.3);border-radius:16px;pointer-events:none}
+  /* na mobilu jsou záložky v řadě: velké ouško je tam jen o kousek větší než ostatní */
+  .zalozka.velka,.zalozka.velka[aria-current="page"]{width:auto;height:44px;font-size:16px;padding:0 17px 0 14px;border-radius:22px}
   .zalozka:hover{filter:brightness(1.15)}
   .zalozka[aria-current="page"]{filter:brightness(1.12);box-shadow:inset 0 0 0 2px var(--gold),inset 0 -2px 4px rgba(0,0,0,.28),0 3px 7px rgba(0,0,0,.45)}
   /* jedna stránka bez hřbetu, vazba o čtvrtinu užší */
@@ -365,3 +383,5 @@ input:focus,textarea:focus{outline:none;background:rgba(255,252,240,.8);border-c
 .z-badges[aria-current="page"]{background-image:url("img/zalozky/badges-on.webp")}
 .z-stats{--c:#635e56;background-image:url("img/zalozky/stats.webp")}
 .z-stats[aria-current="page"]{background-image:url("img/zalozky/stats-on.webp")}
+.z-pdf{--c:#367040;background-image:url("img/zalozky/pdf.webp")}
+.z-pdf[aria-current="page"]{background-image:url("img/zalozky/pdf-on.webp")}

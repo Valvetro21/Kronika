@@ -2,7 +2,8 @@
    (script#texty-formulare), aby šly z jednoho souboru texty.toml. */
 (function () {
   var T = JSON.parse(document.getElementById('texty-formulare').textContent);
-  var jazyk = document.documentElement.lang === 'en' ? 'en' : 'cs';
+  var jazyk = document.documentElement.lang;
+  var JAZYKY = { en: 'angličtina', de: 'němčina', fr: 'francouzština' };   // v čem pisatel psal (česky a slovensky se nehlásí)
   var form = document.getElementById('formular');
   var stav = document.getElementById('stav');
   var tlacitko = document.getElementById('odeslat');
@@ -54,8 +55,8 @@
     });
     var d = druh();
     var prezdivka = data['Přezdívka'];
-    data.subject = 'Kronika · ' + d + (prezdivka ? ' · ' + prezdivka : '') + (jazyk === 'en' ? ' · EN' : '');
-    if (jazyk === 'en') data['Jazyk'] = 'angličtina (pisatel psal anglicky)';
+    data.subject = 'Kronika · ' + d + (prezdivka ? ' · ' + prezdivka : '') + (JAZYKY[jazyk] ? ' · ' + jazyk.toUpperCase() : '');
+    if (JAZYKY[jazyk]) data['Jazyk'] = JAZYKY[jazyk] + ' (stránka, ze které vzkaz přišel)';
 
     tlacitko.disabled = true;
     tlacitko.textContent = T.odesilam;

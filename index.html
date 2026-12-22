@@ -5,18 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>if(location.protocol==='http:'&&/(^|\.)kronikabook\.eu$/.test(location.hostname))location.replace('https://'+location.host+location.pathname+location.search+location.hash);</script>
 <title>Kronika – kniha, kterou si tvoje postava píše sama · WoW Forever</title>
-<meta name="description" content="Kronika je doplněk pro WoW Forever: kniha, kterou si tvoje postava píše sama, zatímco hraješ. Příběh dne, bestiář, mapy zemí, pivní pas, kumpáni a odznaky. Česky, slovensky a anglicky.">
+<meta name="description" content="Kronika je doplněk pro WoW Forever: kniha, kterou si tvoje postava píše sama, zatímco hraješ. Píše česky, slovensky, anglicky, německy a francouzsky.">
 <meta name="theme-color" content="#383d44">
 <link rel="canonical" href="https://kronikabook.eu/">
 <link rel="alternate" hreflang="cs" href="https://kronikabook.eu/">
 <link rel="alternate" hreflang="en" href="https://kronikabook.eu/en/">
+<link rel="alternate" hreflang="de" href="https://kronikabook.eu/de/">
+<link rel="alternate" hreflang="fr" href="https://kronikabook.eu/fr/">
 <link rel="alternate" hreflang="x-default" href="https://kronikabook.eu/">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="fr_FR">
 <meta property="og:url" content="https://kronikabook.eu/">
-<script>(function(){try{var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}if(q!=='cs'&&q!=='en')q=null;if(q){try{localStorage.setItem('kronika-lang',q)}catch(e){}}var s=null;try{s=localStorage.getItem('kronika-lang')}catch(e){}var l=q||s;if(!l){var n=(navigator.languages&&navigator.languages[0])||navigator.language||'';l=/^(cs|sk)/i.test(n)?'cs':'en'}if(l==='en'){location.replace('en/')}else if(q){try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}}}catch(e){}})();</script>
+<script>(function(){try{var C={"cs":"cs","sk":"cs","en":"en","de":"de","fr":"fr"},H={"en":"en/","de":"de/","fr":"fr/"},q=null,s=null;function zna(x){return x==='cs'||H.hasOwnProperty(x)?x:null}try{q=zna(new URLSearchParams(location.search).get('lang'))}catch(e){}if(q){try{localStorage.setItem('kronika-lang',q)}catch(e){}}try{s=zna(localStorage.getItem('kronika-lang'))}catch(e){}var l=q||s;if(!l&&/(google|bing|apple|yandex|seznam|petal|duckduck)bot/i.test(navigator.userAgent))return;if(!l){var n=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''];for(var i=0;i<n.length&&!l;i++){var k=String(n[i]).slice(0,2).toLowerCase();if(C.hasOwnProperty(k))l=C[k]}l=l||'en'}if(l!=='cs'){location.replace(H[l]+location.hash)}else if(q&&s===q){try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}}}catch(e){}})();</script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Kronika">
 <meta property="og:title" content="Kronika – kniha, kterou si tvoje postava píše sama">
-<meta property="og:description" content="Kronika je doplněk pro WoW Forever: kniha, kterou si tvoje postava píše sama, zatímco hraješ. Příběh dne, bestiář, mapy zemí, pivní pas, kumpáni a odznaky. Česky, slovensky a anglicky.">
+<meta property="og:description" content="Kronika je doplněk pro WoW Forever: kniha, kterou si tvoje postava píše sama, zatímco hraješ. Píše česky, slovensky, anglicky, německy a francouzsky.">
 <meta property="og:image" content="https://kronikabook.eu/assets/og-cs.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -27,7 +32,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/KronikaSerif-Regular.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="assets/kronika.css?v=96dc1415">
+<link rel="stylesheet" href="assets/kronika.css?v=1e63a976">
 </head>
 <body class="s-uvod">
 <a class="preskocit" href="#obsah">Přeskočit na obsah</a>
@@ -38,12 +43,14 @@
     <span class="mezera" aria-hidden="true"></span>
     <a class="zalozka z-pass" href="https://www.curseforge.com/wow/addons/kronika" target="_blank" rel="noopener"><img src="assets/img/ikony/hasbook.webp" width="17" height="17" alt="">Stáhnout</a>
     <a class="zalozka z-badges" href="https://discord.gg/kEUTac6N9U" target="_blank" rel="noopener"><img src="assets/img/ikony/people.webp" width="17" height="17" alt="">Discord</a>
+    <span class="mezera mala" aria-hidden="true"></span>
+    <a class="zalozka z-pdf velka" href="kniha-do-pdf/"><img src="assets/img/ikony/pdf.webp" width="17" height="17" alt="">Kniha do PDF</a>
   </nav>
   <main id="obsah">
     <div class="kniha kniha-hlavni">
       <div class="stitek" aria-hidden="true"><span>KRONIKA</span></div>
       <p class="ramec-text">Kronika · doplněk pro WoW Forever</p>
-      <p class="jazyk"><a href="./?lang=cs" hreflang="cs" lang="cs" data-jazyk="cs" aria-current="true">CZ</a><span class="tecka" aria-hidden="true">·</span><a href="en/" hreflang="en" lang="en" data-jazyk="en">EN</a></p>
+      <p class="jazyk"><a href="./?lang=cs" hreflang="cs" lang="cs" data-jazyk="cs" aria-current="true">CZ</a><span class="tecka" aria-hidden="true">·</span><a href="en/" hreflang="en" lang="en" data-jazyk="en">EN</a><span class="tecka" aria-hidden="true">·</span><a href="de/" hreflang="de" lang="de" data-jazyk="de">DE</a><span class="tecka" aria-hidden="true">·</span><a href="fr/" hreflang="fr" lang="fr" data-jazyk="fr">FR</a></p>
       <div class="dvoustrana">
         <section class="strana strana-l">
 <img class="pecet" src="assets/img/pecet.webp" width="128" height="128" alt="">
@@ -51,7 +58,7 @@
 <p class="podtitul">Příběh, který se píše sám</p>
 <span class="ozdoba" aria-hidden="true"></span>
 <p>Každý herní den je jedna kapitola. Kronika zapíše, kudy vedla cesta, s kým se tvoje postava bila, jak umřela nebo kam a s kým to pak šla zapít. Žádný suchý výpis – vypráví tvoje postava vlastním hlasem a s trochou humoru. Ty nemusíš psát nic.</p>
-<p>Píše česky, slovensky a anglicky. Česky navíc i moravsky nebo vznešeně.</p>
+<p>Píše česky, slovensky, anglicky, německy a francouzsky. Česky navíc i moravsky nebo vznešeně.</p>
 <p class="tlacitka">
   <a class="tlacitko" href="https://www.curseforge.com/wow/addons/kronika" target="_blank" rel="noopener"><img src="assets/img/ikony/hasbook.webp" width="20" height="20" alt="">Stáhnout na CurseForge</a>
   <a class="tlacitko druhe" href="https://discord.gg/kEUTac6N9U" target="_blank" rel="noopener"><img src="assets/img/ikony/people.webp" width="20" height="20" alt="">Discord</a>
@@ -65,11 +72,11 @@
   <li class="kapitola"><span class="cip" style="--c:#704366"><img src="assets/img/ikony/home.webp" width="18" height="18" alt=""></span><div><b>Úvod</b><span class="kp">co se dnes stalo a co nového přibylo</span></div></li>
   <li class="kapitola"><span class="cip" style="--c:#436b4e"><img src="assets/img/ikony/list.webp" width="18" height="18" alt=""></span><div><b>Obsah</b><span class="kp">všechny dny na jednom místě, oblíbené s hvězdičkou a tvé poznámky</span></div></li>
   <li class="kapitola"><span class="cip" style="--c:#a13828"><img src="assets/img/ikony/quill.webp" width="18" height="18" alt=""></span><div><b>Příběh</b><span class="kp">každý den jako stránka z knihy, s kresbami, večerním zápisem a shrnutím měsíce</span></div></li>
-  <li class="kapitola"><span class="cip" style="--c:#2b6b70"><img src="assets/img/ikony/seal.webp" width="18" height="18" alt=""></span><div><b>Pověst</b><span class="kp">každá frakce se svou pečetí</span></div></li>
+  <li class="kapitola"><span class="cip" style="--c:#2b6b70"><img src="assets/img/ikony/seal.webp" width="18" height="18" alt=""></span><div><b>Pověst</b><span class="kp">každá frakce se svou pečetí a vlastní kresbou</span></div></li>
   <li class="kapitola"><span class="cip" style="--c:#8e5b2e"><img src="assets/img/ikony/hammer.webp" width="18" height="18" alt=""></span><div><b>Řemesla</b><span class="kp">postup, recepty, výrobky a atlas surovin s obrázky</span></div></li>
-  <li class="kapitola"><span class="cip" style="--c:#667636"><img src="assets/img/ikony/chest.webp" width="18" height="18" alt=""></span><div><b>Sbírky</b><span class="kp">bestiář s kresbami, dungeony a raidy, pokladnice a cestopis s kreslenými mapami zemí, které se odkrývají, jak objevuješ</span></div></li>
+  <li class="kapitola"><span class="cip" style="--c:#667636"><img src="assets/img/ikony/chest.webp" width="18" height="18" alt=""></span><div><b>Sbírky</b><span class="kp">bestiář s kresbami, dungeony a raidy, pokladnice a cestopis s kreslenými mapami zemí, které se při objevování postupně odkrývají</span></div></li>
   <li class="kapitola"><span class="cip" style="--c:#9b4860"><img src="assets/img/ikony/people.webp" width="18" height="18" alt=""></span><div><b>Kumpáni</b><span class="kp">pocestní i staří známí a co jste spolu zažili</span></div></li>
-  <li class="kapitola"><span class="cip" style="--c:#b18128"><img src="assets/img/ikony/mug.webp" width="18" height="18" alt=""></span><div><b>Pivní pas</b><span class="kp">razítka hospod, nápojový lístek a hodnocení</span></div></li>
+  <li class="kapitola"><span class="cip" style="--c:#b18128"><img src="assets/img/ikony/mug.webp" width="18" height="18" alt=""></span><div><b>Pivní pas</b><span class="kp">razítka hospod, hostinců i prodejců, věrnostní kartičky s povídačkami, nápojový lístek a tvoje recenze</span></div></li>
   <li class="kapitola"><span class="cip" style="--c:#3b5e83"><img src="assets/img/ikony/medal.webp" width="18" height="18" alt=""></span><div><b>Odznaky</b><span class="kp">odznaky za cesty, boje, hospody i všední život, některé tajné</span></div></li>
   <li class="kapitola"><span class="cip" style="--c:#635e56"><img src="assets/img/ikony/chart.webp" width="18" height="18" alt=""></span><div><b>Statistiky</b><span class="kp">rekordy, hřbitov a čísla tvé cesty</span></div></li>
 </ul>
@@ -80,18 +87,24 @@
     </div>
 <section class="ukazky" aria-labelledby="galerie-nadpis">
   <h2 class="nadpis-venku" id="galerie-nadpis">Nahlédni do knihy</h2>
-  <p class="podtitul-venku">obrázky jsou z anglické verze, česky a slovensky vypadá kniha stejně</p>
+  <p class="podtitul-venku">týden vymyšlené postavy, jak ho zapsala sama kniha</p>
   <span class="ozdoba" aria-hidden="true"></span>
   <div class="galerie">
-    <figure><a href="assets/galerie/01-home.webp" data-popis="Úvod – co se dnes stalo a co přibylo"><img src="assets/galerie/01-home-maly.webp" width="720" height="457" alt="Úvod – co se dnes stalo a co přibylo" loading="lazy" decoding="async"></a><figcaption><b>Úvod</b><span>co se dnes stalo a co přibylo</span></figcaption></figure>
-    <figure><a href="assets/galerie/02-story.webp" data-popis="Příběh – den zapsaný jako stránka z knihy"><img src="assets/galerie/02-story-maly.webp" width="720" height="457" alt="Příběh – den zapsaný jako stránka z knihy" loading="lazy" decoding="async"></a><figcaption><b>Příběh</b><span>den zapsaný jako stránka z knihy</span></figcaption></figure>
-    <figure><a href="assets/galerie/03-bestiary.webp" data-popis="Bestiář – potvory, které jsi potkal, s kresbami"><img src="assets/galerie/03-bestiary-maly.webp" width="720" height="457" alt="Bestiář – potvory, které jsi potkal, s kresbami" loading="lazy" decoding="async"></a><figcaption><b>Bestiář</b><span>potvory, které jsi potkal, s kresbami</span></figcaption></figure>
-    <figure><a href="assets/galerie/04-boss-card.webp" data-popis="Karta bosse – co o něm víš a co z něj padlo"><img src="assets/galerie/04-boss-card-maly.webp" width="720" height="457" alt="Karta bosse – co o něm víš a co z něj padlo" loading="lazy" decoding="async"></a><figcaption><b>Karta bosse</b><span>co o něm víš a co z něj padlo</span></figcaption></figure>
-    <figure><a href="assets/galerie/05-map.webp" data-popis="Cestopis – mapa, která se odkrývá, jak objevuješ"><img src="assets/galerie/05-map-maly.webp" width="720" height="457" alt="Cestopis – mapa, která se odkrývá, jak objevuješ" loading="lazy" decoding="async"></a><figcaption><b>Cestopis</b><span>mapa, která se odkrývá, jak objevuješ</span></figcaption></figure>
-    <figure><a href="assets/galerie/06-professions.webp" data-popis="Řemesla – postup, atlas surovin a co o řemesle víš"><img src="assets/galerie/06-professions-maly.webp" width="720" height="457" alt="Řemesla – postup, atlas surovin a co o řemesle víš" loading="lazy" decoding="async"></a><figcaption><b>Řemesla</b><span>postup, atlas surovin a co o řemesle víš</span></figcaption></figure>
-    <figure><a href="assets/galerie/07-badges.webp" data-popis="Odznaky – za cesty, boje i všední život, některé tajné"><img src="assets/galerie/07-badges-maly.webp" width="720" height="457" alt="Odznaky – za cesty, boje i všední život, některé tajné" loading="lazy" decoding="async"></a><figcaption><b>Odznaky</b><span>za cesty, boje i všední život, některé tajné</span></figcaption></figure>
-    <figure><a href="assets/galerie/08-beer-passport.webp" data-popis="Pivní pas – razítka hospod a hodnocení"><img src="assets/galerie/08-beer-passport-maly.webp" width="720" height="457" alt="Pivní pas – razítka hospod a hodnocení" loading="lazy" decoding="async"></a><figcaption><b>Pivní pas</b><span>razítka hospod a hodnocení</span></figcaption></figure>
-    <figure><a href="assets/galerie/09-companions.webp" data-popis="Kumpáni – s kým jsi táhl světem"><img src="assets/galerie/09-companions-maly.webp" width="720" height="457" alt="Kumpáni – s kým jsi táhl světem" loading="lazy" decoding="async"></a><figcaption><b>Kumpáni</b><span>s kým jsi táhl světem</span></figcaption></figure>
+    <figure><a href="assets/galerie/cs/01-uvod.webp" data-popis="Úvod – co se dnes stalo a co přibylo"><img src="assets/galerie/cs/01-uvod-maly.webp" width="720" height="455" alt="Úvod – co se dnes stalo a co přibylo" loading="lazy" decoding="async"></a><figcaption><b>Úvod</b><span>co se dnes stalo a co přibylo</span></figcaption></figure>
+    <figure><a href="assets/galerie/cs/02-pribeh.webp" data-popis="Příběh – den zapsaný jako stránka z knihy"><img src="assets/galerie/cs/02-pribeh-maly.webp" width="720" height="455" alt="Příběh – den zapsaný jako stránka z knihy" loading="lazy" decoding="async"></a><figcaption><b>Příběh</b><span>den zapsaný jako stránka z knihy</span></figcaption></figure>
+    <figure><a href="assets/galerie/cs/03-vecer.webp" data-popis="Večer – večerní zápis, součet dne a tvoje vlastní poznámka"><img src="assets/galerie/cs/03-vecer-maly.webp" width="720" height="455" alt="Večer – večerní zápis, součet dne a tvoje vlastní poznámka" loading="lazy" decoding="async"></a><figcaption><b>Večer</b><span>večerní zápis, součet dne a tvoje vlastní poznámka</span></figcaption></figure>
+    <figure><a href="assets/galerie/cs/04-mesic.webp" data-popis="Měsíc – co přinesl celý měsíc, slovy i v číslech"><img src="assets/galerie/cs/04-mesic-maly.webp" width="720" height="455" alt="Měsíc – co přinesl celý měsíc, slovy i v číslech" loading="lazy" decoding="async"></a><figcaption><b>Měsíc</b><span>co přinesl celý měsíc, slovy i v číslech</span></figcaption></figure>
+    <figure><a href="assets/galerie/cs/05-cestopis.webp" data-popis="Cestopis – co se v zemi děje a jaké stopy jsi tam nechal"><img src="assets/galerie/cs/05-cestopis-maly.webp" width="720" height="455" alt="Cestopis – co se v zemi děje a jaké stopy jsi tam nechal" loading="lazy" decoding="async"></a><figcaption><b>Cestopis</b><span>co se v zemi děje a jaké stopy jsi tam nechal</span></figcaption></figure>
+    <figure><a href="assets/galerie/cs/06-mapa.webp" data-popis="Mapa – kreslená mapa, která se při objevování postupně odkrývá"><img src="assets/galerie/cs/06-mapa-maly.webp" width="720" height="455" alt="Mapa – kreslená mapa, která se při objevování postupně odkrývá" loading="lazy" decoding="async"></a><figcaption><b>Mapa</b><span>kreslená mapa, která se při objevování postupně odkrývá</span></figcaption></figure>
+    <figure><a href="assets/galerie/cs/07-bestiar.webp" data-popis="Bestiář – potvory, které jsi potkal, s kresbami"><img src="assets/galerie/cs/07-bestiar-maly.webp" width="720" height="455" alt="Bestiář – potvory, které jsi potkal, s kresbami" loading="lazy" decoding="async"></a><figcaption><b>Bestiář</b><span>potvory, které jsi potkal, s kresbami</span></figcaption></figure>
+    <figure><a href="assets/galerie/cs/08-dungeon.webp" data-popis="Dungeon – bossové, kteří padli, a co po nich zbylo"><img src="assets/galerie/cs/08-dungeon-maly.webp" width="720" height="455" alt="Dungeon – bossové, kteří padli, a co po nich zbylo" loading="lazy" decoding="async"></a><figcaption><b>Dungeon</b><span>bossové, kteří padli, a co po nich zbylo</span></figcaption></figure>
+    <figure><a href="assets/galerie/cs/09-remesla.webp" data-popis="Řemesla – postup od učně k mistrovi a co o řemesle víš"><img src="assets/galerie/cs/09-remesla-maly.webp" width="720" height="455" alt="Řemesla – postup od učně k mistrovi a co o řemesle víš" loading="lazy" decoding="async"></a><figcaption><b>Řemesla</b><span>postup od učně k mistrovi a co o řemesle víš</span></figcaption></figure>
+    <figure><a href="assets/galerie/cs/10-atlas-ryb.webp" data-popis="Atlas ryb – co jsi vytáhl z vody, každá ryba s kresbou"><img src="assets/galerie/cs/10-atlas-ryb-maly.webp" width="720" height="455" alt="Atlas ryb – co jsi vytáhl z vody, každá ryba s kresbou" loading="lazy" decoding="async"></a><figcaption><b>Atlas ryb</b><span>co jsi vytáhl z vody, každá ryba s kresbou</span></figcaption></figure>
+    <figure><a href="assets/galerie/cs/11-povest.webp" data-popis="Pověst – každá frakce s pečetí a vlastní kresbou"><img src="assets/galerie/cs/11-povest-maly.webp" width="720" height="455" alt="Pověst – každá frakce s pečetí a vlastní kresbou" loading="lazy" decoding="async"></a><figcaption><b>Pověst</b><span>každá frakce s pečetí a vlastní kresbou</span></figcaption></figure>
+    <figure><a href="assets/galerie/cs/12-kumpani.webp" data-popis="Kumpáni – s kým jsi táhl světem"><img src="assets/galerie/cs/12-kumpani-maly.webp" width="720" height="455" alt="Kumpáni – s kým jsi táhl světem" loading="lazy" decoding="async"></a><figcaption><b>Kumpáni</b><span>s kým jsi táhl světem</span></figcaption></figure>
+    <figure><a href="assets/galerie/cs/13-pivni-pas.webp" data-popis="Pivní pas – pas s podobenkou a razítky z hospod a hostinců"><img src="assets/galerie/cs/13-pivni-pas-maly.webp" width="720" height="455" alt="Pivní pas – pas s podobenkou a razítky z hospod a hostinců" loading="lazy" decoding="async"></a><figcaption><b>Pivní pas</b><span>pas s podobenkou a razítky z hospod a hostinců</span></figcaption></figure>
+    <figure><a href="assets/galerie/cs/14-karticka.webp" data-popis="Věrnostní kartička – tvoje recenze a ke každému razítku povídačka"><img src="assets/galerie/cs/14-karticka-maly.webp" width="720" height="455" alt="Věrnostní kartička – tvoje recenze a ke každému razítku povídačka" loading="lazy" decoding="async"></a><figcaption><b>Věrnostní kartička</b><span>tvoje recenze a ke každému razítku povídačka</span></figcaption></figure>
+    <figure><a href="assets/galerie/cs/15-odznaky.webp" data-popis="Odznaky – za cesty, boje i všední život, některé tajné"><img src="assets/galerie/cs/15-odznaky-maly.webp" width="720" height="455" alt="Odznaky – za cesty, boje i všední život, některé tajné" loading="lazy" decoding="async"></a><figcaption><b>Odznaky</b><span>za cesty, boje i všední život, některé tajné</span></figcaption></figure>
   </div>
 </section>
 <div class="kniha kniha-druha">
@@ -104,6 +117,9 @@
       <li>Knihu otevřeš příkazem <code>/kron</code>, kliknutím na červenou pečeť (na obrazovce nebo u minimapy), nebo vlastní klávesou v klávesových zkratkách hry (oddíl Kronika).</li>
       <li>Hraj. Kniha se píše sama – večer si ji otevři a přečti, co jsi zažil.</li>
       </ol>
+      <h2 class="sekce-stitek">Kniha do PDF</h2>
+      <p>Knihu své postavy si tu můžeš převést do PDF, uložit a vytisknout. Všechno se děje ve tvém prohlížeči a nic se nikam neposílá.</p>
+      <p class="tlacitka vlevo"><a class="tlacitko zelene" href="kniha-do-pdf/"><img src="assets/img/ikony/pdf.webp" width="20" height="20" alt="">Otevřít převodník</a></p>
     </section>
     <section class="strana strana-p">
       <h2 class="sekce-stitek">Kniha vzkazů</h2>
@@ -124,6 +140,6 @@
     <p>Web nepoužívá cookies ani analytiku. · <a href="#podpora">Podpora</a></p>
   </footer>
 </div>
-<script src="assets/kronika.js?v=96dc1415" defer></script>
+<script src="assets/kronika.js?v=1e63a976" defer></script>
 </body>
 </html>

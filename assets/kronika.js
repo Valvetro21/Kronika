@@ -1,6 +1,6 @@
 /* Kronika – web: zapamatování jazyka a prohlížeč obrázků galerie. Bez cookies; jazyk jen v localStorage prohlížeče. */
 (function () {
-  document.querySelectorAll('[data-jazyk]').forEach(function (a) {
+  document.querySelectorAll('a[data-jazyk]').forEach(function (a) {
     a.addEventListener('click', function () {
       try { localStorage.setItem('kronika-lang', a.getAttribute('data-jazyk')); } catch (e) {}
     });

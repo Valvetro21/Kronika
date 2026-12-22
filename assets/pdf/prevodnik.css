@@ -1,0 +1,88 @@
+/* prevodnik.css – the look of the converter inside <div id="prevodnik">. The colours come from the web where it has them. */
+#prevodnik{--p-ink:var(--ink,#3d2414);--p-tise:var(--ink-soft,#7a5a3a);--p-red:var(--red,#781a12);--p-gold:var(--gold-light,#fad173);--p-line:#b99b6a;--p-pole:#fbf1da;color:var(--p-ink)}
+#prevodnik *{box-sizing:border-box}
+#prevodnik [hidden]{display:none!important}
+#prevodnik h1{text-align:center;margin:.2em 0 0;font-size:1.9em}
+#prevodnik .p-uvod{text-align:center;color:var(--p-tise);font-style:italic;margin:.2em auto 1.4em;max-width:38em}
+#prevodnik section{border-top:1px solid var(--p-line);padding:16px 0 12px}
+#prevodnik h2{margin:0 0 .3em;font-size:1.15em}
+#prevodnik h3{margin:1.3em 0 .5em;font-size:1.05em}
+#prevodnik .p-kroky{list-style:none;counter-reset:krok;margin:.7em 0 1em;padding:0}
+#prevodnik .p-kroky li{position:relative;counter-increment:krok;margin:0;padding:2px 0 9px 2.5em}
+#prevodnik .p-kroky li::before{content:counter(krok);position:absolute;left:0;top:0;width:1.75em;height:1.75em;line-height:1.75em;text-align:center;font-weight:bold;background:var(--p-red);color:var(--p-gold);border-radius:50%}
+#prevodnik .p-kroky small{display:block;font-size:.86em;color:var(--p-tise)}
+#prevodnik .p-plocha{display:block;text-align:center;cursor:pointer;background:var(--p-pole);border:3px dashed var(--p-line);border-radius:12px;padding:34px 18px;margin:0 0 .8em}
+#prevodnik .p-plocha strong{display:block;font-size:1.35em;line-height:1.3;color:var(--p-red)}
+#prevodnik .p-plocha span{display:block;margin-top:.35em;font-size:.93em;color:var(--p-tise)}
+#prevodnik.p-tahne .p-plocha{border-color:var(--p-red)}
+#prevodnik .p-plocha.p-nad{background:#f6dfae;border-style:solid}
+#prevodnik .p-plocha[aria-disabled=true]{opacity:.5;cursor:default}
+#prevodnik.p-tahne iframe{pointer-events:none}
+#prevodnik .p-rucne{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:12px 18px;align-items:start}
+#prevodnik .p-rucne .p-vyber{margin:0;text-align:center}
+#prevodnik .p-rucne p{margin:0 0 .25em}
+#prevodnik .p-cesta{background:var(--p-pole);border:1px solid var(--p-line);border-radius:6px;padding:6px 12px;overflow-wrap:anywhere}
+#prevodnik .p-cesta b{color:var(--p-red)}
+#prevodnik .p-soubor{position:relative;cursor:pointer;font-size:.93em;color:var(--p-red);text-decoration:underline}
+#prevodnik section{scroll-margin-top:10px}
+#prevodnik .p-nejde{opacity:.5}
+#prevodnik #p_l_podrobne{border-top:1px solid var(--p-line);margin-top:8px;padding-top:6px}
+#prevodnik .p-karty{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;max-height:21em;overflow-y:auto;padding:4px}
+#prevodnik .p-karta{position:relative;display:block;cursor:pointer;background:var(--p-pole);border:2px solid var(--p-line);border-radius:8px;padding:8px 12px 8px 40px}
+#prevodnik .p-karta input{position:absolute;left:12px;top:.85em;margin:0;width:16px;height:16px;accent-color:var(--p-red)}
+#prevodnik .p-karta strong{display:block;font-size:1.1em;line-height:1.3;overflow-wrap:anywhere}
+#prevodnik .p-karta small{display:block;font-size:.83em;line-height:1.35;color:var(--p-tise)}
+#prevodnik .p-karta:has(input:checked){border-color:var(--p-red);box-shadow:inset 0 0 0 1px var(--p-red)}
+#prevodnik .p-karta:focus-within{outline:3px solid #c9a04e;outline-offset:1px}
+#prevodnik .p-konec{margin-top:14px;background:var(--p-pole);border:1px solid var(--p-line);border-radius:10px;padding:10px 14px}
+#prevodnik .p-konec.p-drzi{position:sticky;bottom:8px;z-index:3;box-shadow:0 2px 16px rgba(61,36,20,.35)}
+#prevodnik .p-slozit{display:flex;align-items:center;gap:10px 18px}
+#prevodnik .p-slozit>div{flex:1;min-width:0}
+#prevodnik .p-slozit p{margin:0}
+#prevodnik .p-slozit button{flex:none;margin:0}
+#prevodnik .p-souhrn{font-weight:bold;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+#prevodnik .p-souhrn:empty{display:none}
+#prevodnik #p_volby input,#prevodnik #p_volby select,#prevodnik #p_volby button{scroll-margin-bottom:130px}
+#prevodnik #p_vysledek{margin-top:12px;scroll-margin-top:10px}
+@media (max-width:560px){#prevodnik .p-slozit{flex-direction:column;align-items:stretch}#prevodnik .p-souhrn{-webkit-line-clamp:1}#prevodnik .p-konec{padding:8px 10px}}
+@media (max-height:380px){#prevodnik .p-konec.p-drzi{position:static}}
+@media (max-width:700px){#prevodnik .p-rucne{grid-template-columns:minmax(0,1fr);gap:6px}#prevodnik .p-rucne>div{margin-bottom:12px}#prevodnik .p-plocha{padding:26px 12px}}
+#prevodnik p{margin:.4em 0}
+#prevodnik .p-rada{color:var(--p-tise);font-size:.93em}
+#prevodnik .p-vyber{position:relative;font:inherit;cursor:pointer;display:inline-block;background:var(--p-red);color:#ffe9b8;border:1px solid #b98a3c;border-radius:6px;padding:7px 18px;margin:3px 0;text-decoration:none}
+#prevodnik .p-vyber:hover{filter:brightness(1.12)}
+#prevodnik .p-vyber:disabled{opacity:.45;cursor:default;filter:none}
+#prevodnik .p-vyber input,#prevodnik .p-soubor input{position:absolute;opacity:0;width:1px;height:1px}
+#prevodnik .p-vyber:focus-within,#prevodnik .p-soubor:focus-within,#prevodnik .p-plocha:focus-visible,#prevodnik button:focus-visible,#prevodnik a:focus-visible{outline:3px solid #c9a04e;outline-offset:2px}
+#prevodnik .p-druhe{background:#e6cfa2;color:var(--p-ink)}
+#prevodnik .p-odkaz{font:inherit;background:none;border:0;padding:0;color:var(--p-red);text-decoration:underline;cursor:pointer}
+#prevodnik .p-male{font-size:.9em}
+#prevodnik .p-stav{font-weight:bold}
+#prevodnik .p-stav:empty,#prevodnik .p-rada:empty,#prevodnik .p-odhad:empty{display:none}
+#prevodnik .p-ok{color:#2f6b2a}
+#prevodnik .p-chyba,#prevodnik .p-pozor{color:#a01010;overflow-wrap:anywhere}
+#prevodnik .p-volby{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px 24px}
+#prevodnik select{font:inherit;padding:4px;max-width:100%;background:var(--p-pole);color:inherit;border:1px solid var(--p-line);border-radius:4px}
+#prevodnik .p-volby label{display:block}
+#prevodnik .p-pribeh{margin:.9em 0}
+#prevodnik .p-pribeh p{margin:.25em 0}
+#prevodnik .p-pribeh p+p{margin-left:1.7em}
+#prevodnik #p_l_dny{display:flex;flex-wrap:wrap;gap:6px 18px}
+#prevodnik .p-volby select{width:100%}
+#prevodnik fieldset{border:0;padding:0;margin:26px 0 0;min-width:0}
+#prevodnik fieldset>label{display:block}
+#prevodnik legend{display:block;width:100%;margin:0 0 10px;padding:0 0 6px;border-bottom:1px solid var(--p-line);font-weight:bold;font-size:13.5px;line-height:1.3;letter-spacing:.09em;text-transform:uppercase;color:var(--p-red)}
+#prevodnik .p-casti{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:2px 16px}
+#prevodnik .p-casti small{color:var(--p-tise);white-space:nowrap}
+#prevodnik details{margin:8px 0 0}
+#prevodnik summary{cursor:pointer;color:var(--p-red);font-weight:bold}
+#prevodnik details ol,#prevodnik details ul{margin:.5em 0;padding-left:1.4em}
+#prevodnik details li{margin:.3em 0}
+#prevodnik .p-strom,#prevodnik .strom{background:var(--p-pole);border:1px solid var(--p-line);border-radius:6px;padding:8px 12px;overflow-x:auto;font:14px/1.45 Consolas,Menlo,monospace}
+#prevodnik .strom b{color:var(--p-red)}
+#prevodnik .strom i{color:var(--p-tise);font-family:Georgia,serif}
+#prevodnik progress{width:100%;height:16px;accent-color:var(--p-red)}
+#prevodnik iframe{width:100%;height:min(80vh,860px);border:1px solid var(--p-line);margin-top:12px;background:#fff}
+#prevodnik .p-jazyky{text-align:right;margin-bottom:6px}
+#prevodnik .p-jazyky button{font:inherit;font-size:.85em;cursor:pointer;background:none;border:1px solid transparent;border-radius:4px;padding:1px 8px;color:var(--p-tise)}
+#prevodnik .p-jazyky button[aria-pressed=true]{border-color:var(--p-line);background:#e6cfa2;color:var(--p-ink)}
